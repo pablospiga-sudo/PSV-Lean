@@ -1,0 +1,74 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+PSV.ndjson: OK
+Found the 197 explicitly requested constructions and instances.
+Found all 1227 requested proof terms and only the three permitted axioms.
+This inventory alone does not check the proofs.
+Replaying the exported declarations with leanchecker.
+Lean default kernel accepts the solution
+Replaying the same declarations with Nanoda.
+theorem PSV.conjecture.{u v} : PSV.Conjecture := _
+
+theorem PSV.Paper.weiss_praeger.{u v} :
+  Exists
+    (fun (f : Nat → Nat) =>
+    forall (d : Nat),
+    LT.lt (OfNat.ofNat 0) d → (forall (V : Type u) (G : Type v)
+      [inst._@.PSV.Paper.2441494524._hygCtx._hyg.56 : Group G]
+      [inst._@.PSV.Paper.2441494524._hygCtx._hyg.59 : MulAction G V]
+      [inst._@.PSV.Paper.2441494524._hygCtx._hyg.63 : FaithfulSMul G V]
+      [inst._@.PSV.Paper.2441494524._hygCtx._hyg.67 : MulAction.IsPretransitive G V]
+      (Γ : SimpleGraph V),
+    SimpleGraph.Connected Γ → (forall (p : PSV.Preserves Γ G) (x : V),
+    Finite (Subtype (fun (x : G) => Membership.mem (MulAction.stabilizer G x) x)) →
+    (forall (e : Equiv (Set.Elem (SimpleGraph.neighborSet Γ x)) (Fin d)),
+    Or
+        (MulAction.IsQuasiPreprimitive
+          (Subtype
+            (fun (x : Equiv.Perm (Fin d)) =>
+            Membership.mem (MonoidHom.range (PSV.starHom _ x e)) x)) (Fin d))
+        (MulAction.IsPreprimitive
+          (Subtype
+            (fun (x : Equiv.Perm (Fin d)) =>
+            Membership.mem (MonoidHom.range (PSV.starHom _ x e)) x)) (Fin d)) →
+    LE.le (Nat.card (Subtype (fun (x : G) => Membership.mem (MulAction.stabilizer G x) x)))
+      (f d))))) :=
+  _
+
+theorem PSV.Paper.relative.{u v} (d h : Nat) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hh : LT.lt (OfNat.ofNat 0) h) :
+  Exists
+    (fun (b : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) b)
+      (forall (V : Type u) (G : Type v)
+        [inst._@.PSV.Paper.1650224201._hygCtx._hyg.63 : Group G]
+        [inst._@.PSV.Paper.1650224201._hygCtx._hyg.66 : MulAction G V]
+        [inst._@.PSV.Paper.1650224201._hygCtx._hyg.70 : FaithfulSMul G V]
+        [inst._@.PSV.Paper.1650224201._hygCtx._hyg.74 : MulAction.IsPretransitive G V]
+        (Γ : SimpleGraph V),
+      SimpleGraph.Connected Γ → (forall (x : V),
+        Finite (Subtype (fun (x : G) => Membership.mem (MulAction.stabilizer G x) x))) →
+      (forall (p : PSV.Preserves Γ G) (A : Subgroup G),
+      Subgroup.Normal A → Subgroup.FiniteIndex A → LE.le (Subgroup.index A) h →
+      (forall (x : V) (e : Equiv (Set.Elem (SimpleGraph.neighborSet Γ x)) (Fin d)),
+      PSV.Relative (MonoidHom.range (PSV.starHom _ x e))
+          (Subgroup.map (PSV.starHom _ x e)
+            (Subgroup.subgroupOf A (MulAction.stabilizer G x))) →
+      LE.le (Nat.card (Subtype (fun (x : G) => Membership.mem (MulAction.stabilizer G x) x)))
+        b)))) :=
+  _
+
+theorem PSV.relative_bound.{u v} : PSV.RelativeBound := _
+
+theorem PSV.sufficiency.{u v} : PSV.Sufficiency := _
+
+theorem PSV.necessity.{u v} : PSV.Necessity := _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 47312 declarations with no errors
+Both proof replays completed.

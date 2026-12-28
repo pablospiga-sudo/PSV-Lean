@@ -1,0 +1,14 @@
+/.lake/
+/lake-manifest.json
+*.olean
+*.ilean
+*.ndjson
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pyc
+__pycache__/
+.DS_Store

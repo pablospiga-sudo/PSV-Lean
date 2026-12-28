@@ -1,0 +1,2465 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[textwidth=155mm,textheight=235mm,centering,headheight=14pt,headsep=6mm]{geometry}
+\usepackage[shortlabels]{enumitem}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A characterisation of graph-restrictive permutation groups},
+  pdfauthor={Pablo Spiga},
+  pdfkeywords={semiprimitive groups, graph-restrictive groups, vertex stabilisers, arc-transitive graphs}}
+\setlist[enumerate,1]{label=\textup{(\arabic*)},ref=\textup{(\arabic*)},leftmargin=2em}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\C}{\mathrm C}
+\newcommand{\N}{\mathrm N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\KK}{\widetilde K}
+\newcommand{\HH}{\widetilde H}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\QZ}{QZ}
+\DeclareMathOperator{\QC}{QC}
+\DeclareMathOperator{\LC}{LC}
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+
+\title[Graph-restrictive permutation groups]
+  {A characterisation of\\graph-restrictive permutation groups}
+\author[P. Spiga]{Pablo Spiga}
+\address{Dipartimento di Matematica e Applicazioni,
+  Universit\`a degli Studi di Milano-Bicocca,
+  Via Roberto Cozzi 55, 20125 Milano, Italy}
+\email{pablo.spiga@unimib.it}
+\subjclass[2020]{Primary 20B25, 05C25. Secondary 20E08, 22D05}
+\keywords{Arc-transitive graphs, vertex stabilisers, semiprimitive groups,
+  graph-restrictive groups, groups acting on trees}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be a vertex-transitive group of automorphisms of a connected
+graph of finite valency $d$, and suppose that the vertex stabiliser
+$G_x$ is finite. We prove that $|G_x|$ is bounded in terms of $d$
+whenever the permutation group induced by $G_x$ on the neighbours
+of $x$ is semiprimitive. This proves the conjecture of
+Poto\v{c}nik, Spiga and Verret that a finite transitive permutation
+group is graph-restrictive if and only if it is semiprimitive.
+The conjectures of Weiss and Praeger follow as special cases.
+We prove a relative form of the bound by induction on the valency.
+The proof combines the centraliser lattice of a locally compact
+group acting on a regular tree with a stationary distribution
+on oriented geodesics of the tree.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Tutte proved that the order of an arc stabiliser in a finite connected
+cubic arc-transitive graph divides $16$~\cite{tutte1,tutte2}.
+Already in valency four the orders of arc stabilisers are unbounded.
+For instance, replace each vertex of an $n$-cycle, $n\ge5$, by a pair
+of nonadjacent vertices and each edge by a complete bipartite graph
+between the corresponding pairs. The symmetries of the cycle and the
+independent interchanges within the pairs generate an arc-transitive
+group. The interchanges in the $n-2$ pairs disjoint from a given
+arc generate a subgroup of its stabiliser of order $2^{n-2}$.
+At each vertex the neighbours fall into two pairs. The independent
+interchanges within these two pairs generate an intransitive normal
+subgroup of the local action with nontrivial point stabilisers.
+
+Let $\Gamma$ be a connected simple graph of finite valency $d\ge1$ and let
+$G\le\Aut(\Gamma)$ be vertex-transitive. Write $\Gamma(x)$ for the
+set of neighbours of $x$. The \emph{local action} of $G$ is the
+permutation group $G_x^{\Gamma(x)}$, which is independent of $x$
+up to permutation isomorphism. If it is transitive, then $G$ is
+transitive on the arcs of $\Gamma$, that is, on ordered pairs of
+adjacent vertices. For each arc $(x,y)$ we then have
+\[
+                  |G_x|=d\,|G_{xy}|,\qquad G_{xy}=G_x\cap G_y.
+\]
+Following Verret~\cite{verret}, a finite transitive permutation group
+$L$ is \emph{graph-restrictive} if there is a constant $c(L)$ such
+that $|G_{xy}|\le c(L)$ for every such pair $(\Gamma,G)$ with
+$\Gamma$ finite and local action permutation isomorphic to $L$.
+
+A permutation group is \emph{semiregular} if all its point
+stabilisers are trivial. A transitive permutation group is
+\emph{semiprimitive} if each of its normal subgroups is transitive
+or semiregular. As in~\cite{psv}, this includes regular groups.
+The example above illustrates the obstruction to
+graph-restrictiveness identified by Poto\v{c}nik, Spiga and
+Verret~\cite[Theorem~4]{psv}. They proved that every graph-restrictive
+group is semiprimitive. We prove the converse, establishing
+\cite[Conjecture~3]{psv}.
+
+\begin{theorem}\label{psvthm}
+A finite transitive permutation group is graph-restrictive if and
+only if it is semiprimitive.
+\end{theorem}
+
+There are only finitely many permutation groups of any given finite
+degree. Thus Theorem~\ref{psvthm} gives a bound in terms of the valency
+alone. Our proof gives the same conclusion for infinite graphs with
+finite vertex stabilisers.
+
+\begin{cor}[Weiss and Praeger]\label{wp}
+There is a function $f\colon\mathbb N\to\mathbb N$ such that, if
+$\Gamma$ is a connected simple graph of finite valency $d\ge1$,
+$G\le\Aut(\Gamma)$
+is vertex-transitive and $G_x$ is finite, then
+\[
+                         |G_x|\le f(d)
+\]
+whenever the local action of $G$ is quasiprimitive. In particular,
+the bound holds whenever the local action is primitive.
+\end{cor}
+
+Recall that a transitive permutation group is \emph{quasiprimitive}
+if each of its nontrivial normal subgroups is transitive.
+Thus every quasiprimitive group is semiprimitive. Every primitive
+group is quasiprimitive, since the orbits of a normal subgroup
+form an invariant partition. The two cases of Corollary~\ref{wp}
+were conjectured by Praeger~\cite{pra} and
+Weiss~\cite[Conjecture~3.12]{weiss}, respectively.
+
+The case of a doubly transitive local action follows from work of
+Weiss and Trofimov, summarised in~\cite[Theorem~6]{psv}. For
+primitive local actions admitting a regular abelian subgroup, the
+pointwise stabiliser of a ball of radius four is trivial
+by~\cite{affine}. Among imprimitive groups, Giudici and
+Morgan~\cite{gm} proved graph-restrictiveness for the Frobenius
+groups with elementary abelian kernel of order $3^n$ and complement
+of order two. For further background on vertex stabilisers see
+\cite{survey}.
+
+\subsection{A relative bound}
+The induction on $d$ requires a stronger assertion. We shall
+construct a subtree in which the neighbours of each vertex form a
+block for a subgroup of the original local group. Even if the
+original local group is semiprimitive, the group induced on this
+block need not be semiprimitive (see Section~\ref{test}). We show
+instead that a condition on a pair of permutation groups is
+preserved in passing to the block.
+
+Let $A\unlhd G$ and put $L=G_x^{\Gamma(x)}$ and
+$L_0=A_x^{\Gamma(x)}$. Thus $L_0\unlhd L$. We consider the condition
+\begin{equation}\label{rel}
+ \begin{gathered}
+ L_0\text{ is transitive, and every normal subgroup of }L\\
+ \text{contained in }L_0\text{ is transitive or semiregular.}
+ \end{gathered}
+\end{equation}
+For transitive $L_0$, the second clause is equivalent to
+\begin{equation}\label{fixer}
+ 1\ne a\in L_0,\quad a\text{ fixes a point}
+       \quad\Longrightarrow\quad \gen{a^L}\text{ is transitive}.
+\end{equation}
+Indeed, $\gen{a^L}\le L_0$ by normality. Conversely, any subgroup
+in~\eqref{rel} which is not semiregular contains such an element
+and hence its $L$-normal closure. The distinction between the two
+groups is that the point fixer belongs to $L_0$ and its conjugates
+are taken in $L$.
+
+\begin{theorem}\label{main}
+For all positive integers $d,h$ there exists a positive integer
+$\Phi(d,h)$ with the following property. Let $\Gamma$ be a connected
+simple graph of valency $d$, and let $G\le\Aut(\Gamma)$ be
+vertex-transitive with finite vertex stabilisers. Suppose that
+$A\unlhd G$ has index at most $h$ and that
+$(G_x^{\Gamma(x)},A_x^{\Gamma(x)})$ satisfies~\eqref{rel}. Then
+\[
+                            |G_x|\le\Phi(d,h).
+\]
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{psvthm} and Corollary~\ref{wp}]
+Take $A=G$ in Theorem~\ref{main}. Condition~\eqref{rel} is then
+precisely semiprimitivity of the local action. We may take
+$c(L)=\Phi(d,1)/d$ for each semiprimitive group $L$ of degree $d$,
+and $f(d)=\Phi(d,1)$ in Corollary~\ref{wp}. The other implication
+in Theorem~\ref{psvthm} is \cite[Theorem~4]{psv}.
+\end{proof}
+
+\subsection{Outline of the proof}
+Suppose that Theorem~\ref{main} fails and choose the least valency
+for which it fails for some fixed $h$. Lifting to the universal
+cover gives a sequence of actions on a single regular tree with
+finite vertex stabilisers of unbounded order. Elements fixing
+larger and larger balls converge to the identity on the tree.
+Their conjugation actions can nevertheless be nontrivial. The
+estimates in Section~\ref{finite} allow us to retain these elements
+in a countable locally finite group $\mathcal D$. In
+Section~\ref{limits} we construct a locally compact group $\HH$
+acting both on the tree and on $\mathcal D$. Write $H$ for its
+faithful image on the tree.
+
+The proof turns on the following finiteness property. If a compact
+subgroup of $\HH$ has open normaliser and infinite image in $H$,
+then it fixes only finitely many elements of $\mathcal D$
+(Proposition~\ref{thin}). To prove this we first exclude two
+commuting infinite compact subgroups of $H$ with open normalisers.
+A rank estimate for commuting algebras and an argument with the
+centraliser lattice reduce this question to a finite family of
+partitions of the neighbour sets (Sections~\ref{algebra}
+and~\ref{lattice}). Following one part at each vertex gives a
+subtree of smaller valency. The main difficulty in
+Section~\ref{components} is to realise the required normal subgroup
+of its local action as the image of a \emph{global} normal subgroup
+of bounded index. We do this by constructing compatible
+homomorphisms on the vertex and edge groups of an amalgam. Minimality
+of $d$ then applies. Section~\ref{central} establishes the finiteness
+property by taking intersections of conjugates.
+
+For the contradiction we construct a stationary distribution on
+oriented geodesics in the tree. Almost surely the same infinite
+set of elements of $\mathcal D$ recurs along both rays
+(Sections~\ref{law} and~\ref{tails}). Rotating just one ray gives a
+change of measure which forces the setwise stabiliser of this set
+to be open in a vertex stabiliser (Section~\ref{rotate}). Finally,
+a comparison of indices along the geodesic produces an element
+which fixes the recurrent set pointwise and moves a neighbour of
+the root. Its conjugates under the setwise stabiliser generate a
+group whose closure contradicts Proposition~\ref{thin}
+(Section~\ref{end}).
+
+\subsection{Notation}
+We use right actions, so $v^{gh}=(v^g)^h$, $a^g=g^{-1}ag$ and
+$[a,z]=a^{-1}z^{-1}az$. We write $u^X$ for an orbit,
+$X_u$ for a point stabiliser and $X^Y$ for the permutation group
+induced on an $X$-invariant set $Y$. We write $X_{xy}=X_{x,y}$
+for the pointwise stabiliser of $x,y$ and $X_{\{x,y\}}$ for
+their setwise stabiliser. The star at $x$ consists of $x$ and its
+neighbours. All logarithms are to base two.
+
+\section{Finite stabilisers on a regular tree}\label{finite}
+
+\subsection{Reduction to a tree}
+Suppose that Theorem~\ref{main} fails, and let $d$ be the least
+valency for which it fails for some $h$. At each smaller valency
+the theorem therefore holds for \emph{every} fixed index bound,
+so the index bound may increase in the induction.
+For $d=1$ the stabiliser is trivial. For $d=2$ an automorphism
+fixing a vertex and both its neighbours fixes the whole graph, so
+the stabiliser has order at most two. Hence $d\ge3$.
+
+Fix $h$ witnessing failure and choose a sequence
+$(\Gamma_n,G_n,A_n,x_n)$ satisfying the hypotheses with
+$|(G_n)_{x_n}|\to\infty$. Passing to a subsequence and labelling
+the neighbours of $x_n$, we may assume that the local pair is
+a fixed pair $(L,L_0)$ of subgroups of $\operatorname{Sym}(d)$.
+We suppress $n$ when considering a single term.
+
+Let $q\colon\mathcal T\to\Gamma$ be the universal covering by the
+$d$-regular tree. Each $g\in G$ lifts to an automorphism $\hat g$ of
+$\mathcal T$ with $q(u^{\hat g})=q(u)^g$. There is a unique such
+lift taking a prescribed vertex $\hat x$ above $x$ to a prescribed
+vertex above $x^g$. Indeed, project the path from $\hat x$ to $u$,
+apply $g$ to the resulting walk and lift from the prescribed image
+of $\hat x$. The endpoint is $u^{\hat g}$.
+
+Let $\hat G$ be the group of all lifts and $\hat A$ the full
+preimage of $A$ in $\hat G$. The map $\hat G\to G$ is onto, so
+$[\hat G:\hat A]=[G:A]$. Since $G$ is transitive and we can
+prescribe the image of $\hat x$ in the appropriate fibre, $\hat G$
+is transitive. Uniqueness of the lift gives isomorphisms
+$\hat G_{\hat x}\to G_x$ and $\hat A_{\hat x}\to A_x$.
+The covering identifies the neighbour sets and both local actions.
+We may therefore take every $\Gamma_n$ to be the same tree
+$\mathcal T$, with a common root. We again write $G,A$ for the
+lifted groups.
+
+For a vertex $v$ write $\mathcal B_j(v)$ for the closed ball of
+radius $j$ about $v$. Let $B_j(v)$ be its pointwise stabiliser
+\emph{in $A$}, and put $B_j(v,w)=B_j(v)\cap B_j(w)$.
+The group $G$ is arc-transitive and $A$ is locally transitive,
+although $A$ may have two vertex orbits. By normality of $A$ the
+ball stabilisers are $G$-equivariant. In particular
+$|A_v|\ge |G_v|/h$ tends to infinity.
+
+Fix an arc $(x,y)$. For every fixed $s$ the index of $B_s(x,y)$
+in $A_x$ is bounded in terms of $s$ and $d$, since it contains
+$B_{s+1}(x)$. Thus $B_s(x,y)\ne1$ for all sufficiently large $n$.
+On the other hand, for fixed $n$, faithfulness and finiteness of
+$A_x$ give $B_s(x,y)=1$ for all sufficiently large $s$. Discarding
+finitely many terms, we may define
+\[
+           r=\max\{s:B_s(x,y)\ne1\}.
+\]
+It is independent of the arc, tends to infinity and may be assumed
+to be at least two. We have $B_{r+2}(x)\le B_{r+1}(x,y)=1$.
+For $0\le s\le r$ the inclusions $B_{s+1}(x)<B_s(x)$ are strict.
+Indeed equality would imply $B_s(x)\le B_s(y)$, hence equality by
+order. Equivariance and connectedness would then make $B_s(x)$
+trivial, although it contains $B_r(x,y)\ne1$. In particular
+$|A_x|\ge2^{r+1}$.
+
+\subsection{Conjugates at the ends of an edge}\label{lists}
+Put $b=2(d-1)$. If $a\in A_v$ induces a nonidentity permutation
+of $\mathcal T(v)$ fixing a neighbour, then by~\eqref{fixer} its
+$G_v$-conjugates generate a group transitive on $\mathcal T(v)$.
+At most $d-1$ conjugates suffice. Starting with the trivial group,
+adjoin at each step a conjugate joining two of the current orbits.
+Such a conjugate exists as long as there is more than one orbit.
+
+Transport the resulting list by an element of $G$ taking $v$ to
+a neighbour $w$. The two lists have total length at most $b$.
+Together they generate an edge-transitive subgroup, since the orbit
+of $vw$ contains all edges incident with either endpoint, and the
+same holds at each edge in the orbit.
+
+We shall use the following \emph{propagation argument} also for
+groups with infinite vertex stabilisers. Suppose $D$ fixes $v,w$
+and is normalised by subgroups of the two vertex stabilisers
+transitive on $\mathcal T(v)$ and $\mathcal T(w)$, respectively.
+Then $D$ fixes both endpoints of every translate of $vw$ under
+the group they generate. Hence $D=1$. In particular, the common
+centraliser of the two lists meets the pointwise edge stabiliser
+trivially.
+
+For a nonidentity element fixing $x$, a \emph{first local movement}
+relative to $x$ is a vertex of least distance from $x$ at which
+the element moves a neighbour. Such a vertex is fixed, as is its
+predecessor when the distance is positive.
+
+\subsection{A relative Thompson--Wielandt lemma}
+For a finite group $X$ write $O_p(X)$ for its largest normal
+$p$-subgroup and $\soc X$ for its socle. The following variant
+of the edge-kernel argument in~\cite{tw} allows us to take ball
+stabilisers in $A$ and conjugates in $G$.
+
+\begin{lemma}\label{edgeprime}
+If $B_1(x,y)\ne1$, then $B_1(x,y)$ is a $p$-group for some prime
+$p\le d$. Moreover
+\[
+           [A_{xy}:B_1(x,y)]\le ((d-1)!)^2.
+\]
+\end{lemma}
+\begin{proof}
+Put $E=A_{xy}$, $K=B_1(x)$ and $K'=B_1(y)$. Both kernels are
+normal in $E$. The kernel of the action of $E$ on the two stars is
+$K\cap K'=B_1(x,y)$. Since $E$ fixes both endpoints, the two
+permutation groups have degree at most $d-1$ after removing the
+fixed neighbour. This proves the index bound.
+
+First $\C_E(K)\le K$.
+Otherwise the local image of $\C_{A_x}(K)$, normalised by
+$G_x$, contains a nonidentity permutation fixing $y$. It is
+transitive by \eqref{rel}. The same holds at $y$ by a reversal
+in $G$. Both centralisers centralise $K\cap K'$, so propagation
+along edges makes $K\cap K'=1$, a contradiction.
+We claim that $S=O_p(E)$ is nontrivial for some prime $p$.
+Suppose otherwise. Neither $E$ nor $K$ has a nontrivial
+abelian normal subgroup, since $O_q(K)$ is characteristic in
+$K$ and normal in $E$ for every prime $q$. Thus $\C_E(K)=Z(K)=1$.
+We claim that $\soc E=\soc K$. Indeed every minimal normal
+subgroup of $E$ meets $K$ nontrivially, since disjoint normal
+subgroups commute. It is contained in $K$ and is generated by
+the $E$-conjugates of a minimal normal subgroup of $K$ inside it.
+Conversely let $M$ be minimal normal in $K$. Its distinct
+$E$-conjugates are minimal normal in $K$, are centreless
+and commute pairwise. Their product is direct since the
+intersection of any factor with the product of the others
+is central in that factor. Any nontrivial $E$-normal subgroup
+of the product has nontrivial commutator with some factor,
+so meets it nontrivially, contains it by $K$-minimality and
+contains them all by conjugacy. Hence the product is minimal
+normal in $E$, proving the equality.
+Likewise $\soc E=\soc K'$. This common nontrivial subgroup of
+$E$ is normalised by $G_x$ and $G_y$, contrary to propagation.
+Thus $O_p(E)\ne1$ for some prime $p$.
+
+Fix such $p$. We cannot have $S\le K$, for then $S=O_p(K)$
+since $S$ would be a normal $p$-subgroup of $K$ and
+$O_p(K)$ is characteristic in $K\unlhd E$.
+Reversal gives $S=O_p(K')$ as well, again contradicting propagation.
+Since $S$ fixes $y$ and acts nontrivially on $\mathcal T(x)$,
+the group $X=\gen{S^{G_x}}$ is transitive on $\mathcal T(x)$
+by~\eqref{fixer}.
+Since $[K,S]\le K\cap S\le O_p(K)$ and $G_x$ normalises $K$,
+\[
+                 [K,X]\le O_p(K)=Q .
+\]
+For a $q$-subgroup $T\le K\cap K'$ with $q\ne p$,
+$X$ normalises $TQ$. For each $a\in X$, both $T^a$ and $T$ are
+Sylow $q$-subgroups of $TQ$. A conjugator taking $T^a$ back to
+$T$ may be taken in $Q$ by writing a conjugator as a product
+in $QT$. Thus $a$ can be corrected by a member of $Q$ without
+changing its local permutation. Hence $\N_{G_x}(T)$ is transitive
+on $\mathcal T(x)$. Applying the same argument to $T$ at $y$ gives
+transitivity of $\N_{G_y}(T)$ on $\mathcal T(y)$. By propagation
+$T=1$, so $K\cap K'$ is a $p$-group. Finally take an
+element of order $p$ in $K\cap K'$. At a first movement it induces
+a nonidentity permutation of order $p$ on $d$ points, so $p\le d$.
+\end{proof}
+
+Since $r\to\infty$, the hypothesis of Lemma~\ref{edgeprime} holds
+eventually. By arc transitivity the prime is the same at every edge of
+each fixed tree action. Pass to a subsequence with $p$ fixed.
+
+\subsection{Small conjugacy classes and depth}
+The \emph{depth} of $1\ne a\in A_x$ at $x$ is the largest $s$ with
+$a\in B_s(x)$. Small conjugacy classes force large depth. Conversely,
+one element of depth $r$ with bounded class size controls the orders
+of all the ball stabilisers.
+
+\begin{lemma}\label{mass}
+There is a constant $C$ depending only on $d,h$ with the following
+properties.
+\begin{enumerate}
+\item $\log |B_j(x)|\le C(r-j+1)$ for $0\le j\le r$.
+\item For $m\ge1$, if $a\in B_1(x)$ and $|a^{G_x}|\le m$, then
+$a\in B_{\max(0,r-\lceil C(1+\log m)\rceil)}(x)$.
+The subgroup generated by all such elements has order at most
+$2^{C(1+\log m)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We prove the second assertion first. If the identity is the only
+element in question, both conclusions are immediate. Otherwise take
+a nonidentity $a\in B_1(x)$ of minimum depth $s$ among the elements
+with $|a^{G_x}|\le m$. Let $v$ be a first local movement of $a$,
+so $\dist(x,v)=s\ge1$. Its local action fixes the predecessor on
+the path from $x$. Use the two lists at $v$ and a neighbour $w$.
+
+For each list member $a^g$, the vertex $x^g$ is at distance $s$ from
+$v^g\in\{v,w\}$. In particular $\dist(v,x^g)\le s+1$.
+The group $B_s(v)$ either fixes $x^g$ or fixes its predecessor
+on the path from $v$. Thus the orbit of $x^g$ has size at most $d$.
+The stabiliser of $x^g$ in $B_s(v)$ lies in $G_{x^g}$ and so the
+orbit of $a^g$ under that stabiliser has size at most $m$. It follows
+that each list member has at most $dm$ conjugates under $B_s(v)$.
+The intersection in $B_s(v)$ of their centralisers is trivial,
+since $B_s(v)$ fixes $v,w$. Multiplying indices gives
+$|B_s(v)|\le(dm)^b$.
+This also bounds $|B_s(x)|$, which contains all the elements in
+question. For $s\le r$ strict inclusions give $r+1-s\le\log|B_s(x)|$.
+For $s=r+1$ the depth conclusion is automatic, as it is for
+the identity. This proves both estimates of the second assertion
+after increasing $C$.
+
+For the first assertion, write $\Omega_1 Z(P)=\{z\in Z(P):z^p=1\}$
+for a $p$-group $P$, and set
+\[
+ I_{xy}=B_r(x,y)\cap\Omega_1 Z(B_1(x,y)),\qquad
+ V_x=\gen{I_{xy}:y\sim x}.
+\]
+The nontrivial subgroup $B_r(x,y)$ is normal in the $p$-group
+$B_1(x,y)$. By the class equation it meets the centre nontrivially,
+and taking an element of order $p$ gives $I_{xy}\ne1$. This subgroup
+cannot lie in $B_{r+1}(x)$ since by reversal it would then lie
+in $B_{r+1}(x,y)=1$. Hence there is $z\in V_x$ of depth $r$.
+Also $V_x\le B_r(x)$, and $B_2(x)$ centralises $V_x$ by the
+inclusions $B_2(x)\le B_1(x,y)$ and $I_{xy}\le Z(B_1(x,y))$.
+The index of $B_2(x)$ in $A_x$ is bounded by the order of the
+automorphism group of the rooted ball of radius two. Consequently
+$|z^{G_x}|\le h\,d!((d-1)!)^d$.
+
+Repeat the list argument with $z$ at its first local movement,
+this time estimating classes under $B_j(v)$ for $1\le j\le r$.
+Each $x^g$ has at most $d^{r+1-j}$ images under $B_j(v)$,
+by following the path from $v$ one step at a time. For $j=0$
+first intersect with $G_w$, at index $d$, so that the common
+centraliser is again trivial. Thus, with $M_0=h\,d!((d-1)!)^d$,
+\[
+   |B_j(x)|=|B_j(v)|\le d\,(M_0 d^{r+1-j})^b\quad(0\le j\le r).
+\]
+For example both assertions hold for
+$C=1+(b+1)\log d+b\log M_0+b$.
+\end{proof}
+
+\subsection{The filtration generated by the edge kernels}
+The subgroups $I_{xy}$ and $V_x$ in the proof of Lemma~\ref{mass}
+are $G$-equivariant. In particular $V_x\unlhd G_x$ and $V_x$
+contains an element of depth $r$.
+For $0\le i\le r$ put
+\[
+ W_i(x)=\gen{V_u:\dist(x,u)\le i}\ \unlhd G_x,\qquad
+ w_i=\log [W_i(x):W_{i-1}(x)],\quad W_{-1}(x)=1.
+\]
+The numbers $w_i$ do not depend on $x$. If $\dist(x,u)\le i$,
+the ball of radius $r-i$ at $x$ is in the ball of radius $r$ at $u$.
+Consequently $W_i(x)\le B_{r-i}(x)$. In particular
+\begin{equation}\label{sum}
+       \sum_{i=0}^r w_i=\log|W_r(x)|\le\log|A_x|\le C(r+1).
+\end{equation}
+We also have
+\begin{equation}\label{cross}
+          [W_i(x),W_j(x)]=1\qquad (i+j\le r-2)
+\end{equation}
+since $W_j(x)\le B_{r-j}(x)\le B_2(u)$ for $\dist(x,u)\le i$
+and $B_2(u)$ centralises $V_u$. For $2i\le r-2$ the group
+$W_i(x)$ is abelian, generated by elements of order $p$.
+Using Lemma~\ref{mass} for the upper bound we get
+\begin{equation}\label{rank}
+     i+1\le\dim_{\F_p} W_i(x)\le C(i+1).
+\end{equation}
+To see the lower bound, take $z\in V_{u_0}$ of depth $r$ and a
+path $u_0,u_1,\ldots,u_{r+1}$ with $u_{r+1}$ moved by $z$.
+For $0\le j\le i$ choose $g_j$ taking $u_j$ to $x$.
+Then $z^{g_j}\in W_j(x)$ fixes the ball of radius $r-j$ at $x$
+and moves $u_{r+1}^{g_j}$ at distance $r+1-j$. These $i+1$
+elements have different depths. In a nonzero linear combination,
+the term of least depth has nontrivial action on the next ball,
+even after a nonzero power modulo $p$, since this action has order $p$.
+All the other terms fix that ball pointwise. This proves independence.
+
+We use additive notation for an elementary abelian group when viewing
+it as a vector space. For $a$ normalising $W_i(x)$ the operator
+$a-1$ on that space sends $z$ to $z^a-z$, or to $z^{-1}z^a$
+in multiplicative notation.
+For any $a\in A_x$ with a nontrivial local permutation fixing
+a neighbour the two lists give
+\begin{equation}\label{moverank}
+                \rk(a-1\mid W_i(x))\ge i/b,\qquad 2i\le r-2 .
+\end{equation}
+For $i\ge1$ take the two lists at $x$ and a neighbour $y$.
+The operators for the list at $v\in\{x,y\}$ act on $W_i(v)$,
+which contains $W_{i-1}(x)$. Restrict all the difference operators
+to $W_{i-1}(x)$, with their respective codomains $W_i(v)$. The
+joint kernel is trivial by propagation, since $W_{i-1}(x)$ fixes
+$x$ and $y$. By transport each restriction has rank at most
+$\rk(a-1\mid W_i(x))$. Now~\eqref{rank} gives
+\[
+ i\le\dim_{\F_p}W_{i-1}(x)\le b\,\rk(a-1\mid W_i(x)).
+\]
+For $i=0$ the assertion is immediate.
+
+\subsection{Critical paths and subdegrees}
+Call an oriented path $x=x_0,\ldots,x_r=u$ of length $r$
+\emph{critical} if $V_u$ acts locally nontrivially at $x$.
+Such paths exist by taking a first movement of a depth-$r$
+element and reading the path backwards. Note that $V_u$ fixes
+$x$ and the neighbour of $x$ towards $u$ since $V_u\le B_r(u)$. Write
+\[
+               f(v,w)=\log [G_v:G_v\cap G_w].
+\]
+This is the logarithm of the size of the $G_v$-orbit of $w$.
+It is symmetric by equality of the stabiliser orders, and the
+triangle inequality follows from
+$[D:D\cap F]\le [D:D\cap E][E:E\cap F]$ by intersecting the
+three subgroups. On every critical path,
+\begin{equation}\label{rate}
+                       f(x,u)\ge r/b-O_{d,h}(1).
+\end{equation}
+Indeed choose $z\in V_u$ acting nontrivially on $\mathcal T(x)$.
+Since $G_x\cap G_u$ normalises $V_u$ and $|V_u|\le|B_r(u)|\le2^C$,
+\[
+                 |z^{G_x}|\le 2^{f(x,u)}|V_u|\le 2^{f(x,u)+C}.
+\]
+Form the two lists at $x$ and a neighbour $y$. Each member has
+at most $|z^{G_x}|$ conjugates under $G_{xy}$, and their common
+centraliser in $G_{xy}$ is trivial. Hence
+\[
+       r+1\le\log|G_x|\le\log d+b\big(f(x,u)+C\big),
+\]
+uniformly over all critical paths.
+
+\section{The limiting actions}\label{limits}
+
+\subsection{The groups at bounded distance from the last layer}
+Fix a vertex $o$ of $\mathcal T$ and restore the subscript $n$.
+For $0\le t\le r_n$ put
+\[
+                        F_t^{(n)}(v)=B_{r_n-t}^{(n)}(v),
+\]
+where the ball stabiliser is taken in $A_n$. For fixed $t,k$
+every element of $F_t^{(n)}(v)$ fixes $\mathcal B_k(v)$ pointwise
+as soon as $r_n\ge t+k$. Thus its action on any fixed ball is
+eventually trivial. On the other hand, $F_t^{(n)}(v)$ contains
+$W_t^{(n)}(v)$, on which the conjugation action of $(G_n)_v$
+satisfies~\eqref{moverank}. We retain this conjugation action
+together with the action on the tree.
+
+Omitting $n$ again, the groups $F_t(v)$ increase with $t$.
+By Lemma~\ref{mass} they have order at most $2^{C(t+1)}$.
+Whenever $t+\dist(v,w)\le r$ we have
+\begin{equation}\label{inclusions}
+                F_t(v)\le F_{t+\dist(v,w)}(w).
+\end{equation}
+Indeed the ball of radius $r-t-\dist(v,w)$ at $w$ is contained in
+the ball of radius $r-t$ at $v$. In particular, if all the centres
+are within distance $k$ of $o$, we may compare all the elements of
+the groups $F_t(v)$ inside the single group $F_{t+k}(o)$.
+For fixed centres and indices these inclusions hold for all
+sufficiently large $n$. We can therefore record equality of elements
+belonging to groups at different centres.
+
+Label the nested sets $F_t(o)$ by initial intervals of positive
+integers, extending the labelling at each step. Every $F_t(v)$
+occurs as a subset of some $F_s(o)$ by~\eqref{inclusions}. For fixed
+$s$ there are only finitely many possible multiplication tables
+and choices of any prescribed finite family of subsets. Since there
+are only countably many vertices and indices, a diagonal subsequence
+makes every finite diagram constant from some point on. We include
+in these diagrams the subgroups $V_v$ and $W_j(v)$, with all
+inclusions and identifications of common elements. The resulting
+tables define a countable locally finite group
+\[
+                     \mathcal D=\bigcup_t F_t(o)=\bigcup_t F_t(v).
+\]
+Its subgroup $W=\bigcup_i W_i(o)$ is an $\F_p$-space by
+\eqref{cross}. It is the same at every vertex since
+$W_i(v)\le W_{i+\dist(v,w)}(w)$. In particular all the groups
+$F_t(v)$ are now subgroups of a single group, with the intersections
+specified by the finite diagrams.
+
+\subsection{Simultaneous restrictions}
+For $g\in G$ with $v^g=w$ consider the pair of maps
+\[
+  \left(
+    g|_{\mathcal B_t(v)}:\mathcal B_t(v)\to\mathcal B_t(w),
+    \quad c_g:F_t(v)\to F_t(w)
+  \right).
+\]
+Here $c_g(z)=z^g$. For each $v,w,t$ record the set of all pairs
+realised in $G$ and the subset realised in $A$. The two maps in
+a pair must be realised by the same element. After labelling, each
+set has finitely many possibilities. A further diagonal subsequence
+makes all these sets eventually constant.
+
+Let $\HH$ consist of all pairs of permutations of the tree and
+of $\mathcal D$ whose restrictions at every vertex and every
+radius belong to the corresponding stabilised sets for $G$.
+These permutations are respectively tree automorphisms and group
+automorphisms. They satisfy $F_t(v)^g=F_t(v^g)$ and the analogous
+identities for $V_v$ and $W_j(v)$. The superscript on $\mathcal D$
+denotes the action induced by conjugation in the approximating groups.
+
+It suffices to consider restrictions at $o$. By~\eqref{inclusions}
+the restriction at $o$ of radius $T$ determines that at $v$ of
+radius $t$ whenever $T\ge t+\dist(o,v)$. Composition and inversion
+are verified by realising the finitely many restrictions at the
+successive vertices in a common approximating group. Thus $\HH$
+is a group.
+
+Every allowed restriction extends to an element of $\HH$. Indeed,
+for fixed source and target the maps from larger to smaller sets of
+restrictions are surjective. Once the sets at both radii have
+stabilised, a representative at the smaller radius supplies an
+extension at the larger radius. A compatible sequence of such
+extensions gives bijections on both unions, since at each level
+the maps are onto the corresponding target ball and target group.
+The same argument applies to the restrictions realised in $A$.
+
+\subsection{The tree group and its distinguished subgroup}
+Give $\HH$ the topology of pointwise convergence on the vertex set
+and on $\mathcal D$, both discrete. It is closed in the product of
+the two permutation groups, since failure of a restriction condition
+is witnessed on a finite set. The topology is second countable.
+Every pair of vertices admits a transporter by the extension
+argument, so $\HH$ is vertex-transitive. Its vertex stabiliser
+$\KK_v$ is compact and open, being the inverse limit of its
+finite restriction groups.
+
+Let $H$ be the image on the tree and write $K_v=H_v$. The image of
+$\KK_o$ is compact. In each clopen set of tree automorphisms
+taking $o$ to a prescribed target, $H$ is a translate of this
+compact group. Hence $H$ is closed. The projection
+\[
+                     \rho\colon\HH\longrightarrow H
+\]
+has compact kernel, contained in $\KK_o$. Its restriction to
+$\KK_o$ is a continuous surjection of compact groups, hence
+an open map. Since both vertex groups are open, $\rho$ is open.
+
+The strict ball inclusions of Section~\ref{finite} imply that $H$
+is nondiscrete. For every fixed $j$, the restrictions realised in
+$A_n$ on the ball of radius $j+1$ at $o$ include one trivial
+on the ball of radius $j$ but nontrivial at radius $j+1$, and
+such a restriction extends in the limit. Both $\HH$ and $H$ are
+compactly generated. In each case a vertex stabiliser together with
+one transporter to each neighbour generates a transitive subgroup
+containing the full vertex stabiliser, hence the whole group.
+
+The restrictions realised in $A_n$ similarly define a closed
+subgroup $\widetilde A$ of $\HH$, normal by testing conjugation
+on finite restrictions. Moreover $[\HH:\widetilde A]\le h$.
+Otherwise, for representatives of $h+1$ distinct cosets, the
+failure of each pairwise quotient to belong to $\widetilde A$
+would be witnessed on a finite set. Approximate the representatives
+simultaneously on a ball and a level containing all these sets and
+their intermediate images under the maps and their inverses.
+This would give $h+1$ distinct cosets of $A_n$ in $G_n$. The image
+\[
+                           H_0=\rho(\widetilde A)
+\]
+is closed, since its preimage is the product of a closed subgroup
+and the compact kernel of $\rho$. Thus $H_0$ is an open normal
+subgroup of $H$ of index at most $h$. As
+$\rho(\widetilde A_v)=(H_0)_v$, the local pair is still $(L,L_0)$.
+
+We use the following notation for the limiting actions.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning in the limit\\
+\midrule
+$\HH,\ \KK_v$ & Group acting on both sets, and its vertex stabiliser\\
+$H,\ K_v$ & Faithful tree image, and its vertex stabiliser\\
+$H_0$ & Image of the distinguished subgroup $\widetilde A$\\
+$B_j(v)$ & Pointwise stabiliser of $\mathcal B_j(v)$ in $H_0$\\
+$F_t(v)$ & Finite subgroup of $\mathcal D$ retained from depth $r_n-t$\\
+$W_j(v)$ & Vector subspace of $W$ contained in $F_j(v)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the $B_j(v)$ form a decreasing neighbourhood base at the
+identity in $H$, while the $F_t(v)$ increase and exhaust $\mathcal D$.
+
+\subsection{The action of the distinguished subgroup on the module}
+Suppose $g,g'\in A_n$ agree on $\mathcal B_{j+2}(v)$. With right
+actions it is $g(g')^{-1}$ that belongs to $B_{j+2}^{(n)}(v)$.
+For every $u$ within distance $j$ of $v$ this kernel lies in
+$B_2^{(n)}(u)$, hence centralises $V_u^{(n)}$. It therefore centralises
+$W_j^{(n)}(v)$, giving $z^g=z^{g'}$ for all $z$ in this latter group.
+The assertion is about a fixed finite restriction, so it passes to
+the limit. Taking $g'$ to be the identity there gives
+\[
+      \widetilde A\cap\ker\rho
+          \le \C_{\widetilde A}(W_j(v)) \quad\text{for every }j,v.
+\]
+Thus $\widetilde A\cap\ker\rho$ acts trivially on $W$ and $H_0$
+acts on $W$ via lifts in $\widetilde A$. For the action on all
+of $\mathcal D$ we retain $\HH$, since this argument only gives
+triviality of the kernel on $W$ for lifts in $\widetilde A$.
+
+The dimension bounds \eqref{rank} pass to each fixed $W_j(v)$.
+For $a\in(H_0)_v$ with the local action of \eqref{moverank}, choose
+a lift in $\widetilde A_v$. Its actions on the star and on $W_i(v)$
+are simultaneously realised in $A_n$ for all sufficiently large $n$.
+Thus \eqref{moverank} holds in the limit. In particular, if
+$1\ne a\in B_1(o)$ has first local movement at distance
+$s$ from $o$, then
+\begin{equation}\label{deeprank}
+                \rk(a-1\mid W_t(o))\ge (t-s)/b\quad(t\ge s)
+\end{equation}
+by applying \eqref{moverank} at a first movement $u$ on
+$W_{t-s}(u)\le W_t(o)$. Indeed $a$ fixes $o$ and $u$, so both
+spaces are invariant under $a$. The rank on an invariant subspace
+is at most that on the ambient space.
+
+\subsection{Orbits and fixed elements in the limit}
+
+\begin{lemma}\label{limitslemma}
+The action of $\HH$ on $\mathcal D$ has the following properties.
+\begin{enumerate}
+\item For each $m\ge1$, every element of $\mathcal D$ whose
+$\KK_o$-orbit has size at most $m$ belongs to
+$F_{\lceil C(1+\log m)\rceil}(o)$.
+\item If $v,w$ are adjacent, two finite lists of elements of
+$\KK_v$ and $\KK_w$ generating transitive local actions at their
+respective vertices have trivial common fixed subgroup in $\mathcal D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), let $z\in\mathcal D$ with $|z^{\KK_o}|\le m$. Put
+$s=\lceil C(1+\log m)\rceil$ and choose $t\ge s$ with $z\in F_t(o)$.
+For all sufficiently large $n$, the element $z_n$ corresponding
+to $z$ in $F_t^{(n)}(o)$ satisfies
+$|z_n^{(G_n)_o}|=|z^{\KK_o}|$, since every allowed restriction
+extends to an element of $\KK_o$. Also $r_n>t$, and hence
+$z_n\in B_1^{(n)}(o)$. Lemma~\ref{mass} gives
+$z_n\in F_s^{(n)}(o)$. The inclusion of this subgroup in
+$F_t^{(n)}(o)$ is recorded in the finite diagram, so $z\in F_s(o)$.
+
+For (2), let $z$ be fixed by all members of both lists. Choose
+$t\ge1$ with $z\in F_t(v)\le F_{t+1}(w)$, using~\eqref{inclusions}.
+For sufficiently large $n$, realise both lists in $G_n$ on the
+indicated finite groups and on the two stars. The element $z_n$
+corresponding to $z$ fixes $v,w$ and centralises both lists.
+The propagation argument of Subsection~\ref{lists} gives $z_n=1$,
+whence $z=1$.
+\end{proof}
+
+\section{Commuting algebras and ranks}\label{algebra}
+The rank bound~\eqref{deeprank} restricts the number of commuting
+conjugates of a nonsoluble subgroup in $B_1(o)$. We first give
+the linear algebra estimate used to prove this.
+
+For linear maps acting on the right, $v(ab)=(va)b$.
+We write $[a,b]_{\mathrm{alg}}=ab-ba$ for an associative
+commutator, distinguishing it from the group commutator.
+Products of ideals or subspaces denote spans of products.
+
+\begin{lemma}\label{triple}
+Let $\mathcal A_1,\ldots,\mathcal A_n$ be unital subalgebras of
+the endomorphism algebra of an $m$-dimensional vector space $V$.
+For $i\ne j$ assume that each element of $\mathcal A_i$ commutes
+with every element of $\mathcal A_j$. An individual algebra may be
+noncommutative, and the algebras may intersect nontrivially.
+Write $D_i$ for the two-sided ideal in $\mathcal A_i$ generated
+by its associative commutators.
+\begin{enumerate}
+\item At most $m^2$ unordered triples of distinct indices have
+$D_iD_jD_k\ne0$.
+\item If all these triple products vanish and $a_i,b_i,c_i\in D_i$,
+then
+\[
+                       \sum_i\rk(a_i b_i c_i)\le 2m.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each nonzero triple product choose one commutator in each
+of its three factors with nonzero product. Indeed, expand a nonzero
+ideal product and choose a nonzero term. Commutation between distinct
+algebras allows the outside multipliers to be moved to the two ends.
+For each such triple $\{i,j,k\}$ choose commutators
+$[x_s,y_s]_{\mathrm{alg}}$ for $s=i,j,k$ in this way, and associate
+to it the matrix $x_ix_jx_k$. The choices may depend on the triple.
+
+These matrices are linearly independent. In a linear relation, apply
+successively the three derivations $X\mapsto[X,y_s]_{\mathrm{alg}}$
+associated with a fixed triple. Every other triple misses one of
+these indices, so its matrix is annihilated. On the chosen matrix
+we obtain the nonzero product of commutators. This proves (1), since
+the endomorphism algebra has dimension $m^2$.
+
+For the second assertion put
+\[
+                U_1=\sum_i VD_i,\qquad
+                U_2=\sum_{i<j}VD_iD_j.
+\]
+Both are invariant under every $\mathcal A_i$, using the
+ideal property for the matching index and commutation for the
+others. On $U_1/U_2$ the operator $b_i$ kills
+the images of $VD_j$ for $j\ne i$. Choose a basis from the
+union of the spanning subspaces. Each basis vector contributes
+to at most one rank, so the sum of ranks is at most
+$\dim(U_1/U_2)$. Likewise on $U_2$ the sum of ranks of the $c_i$
+is at most $2\dim U_2$ using a basis chosen from the pair
+subspaces. Put $S_i=Va_i b_i$. Since $Va_i\le U_1$, the dimension
+of the image of $S_i$ in $U_1/U_2$ is at most the rank of the
+operator induced by $b_i$ there. Choose a complement to $S_i\cap U_2$
+in $S_i$. Its image under $c_i$ has at most this same dimension.
+The other summand maps into $U_2c_i$. Thus
+\[
+ \rk(a_i b_i c_i)
+ \le \rk(b_i\mid U_1/U_2)+\rk(c_i\mid U_2).
+\]
+Summing yields $\dim(U_1/U_2)+2\dim U_2=\dim U_1+\dim U_2\le2m$.
+\end{proof}
+
+\begin{cor}\label{norow}
+There are no pairwise commuting subgroups $A_i\le B_1(o)$,
+$i\ge0$, such that $A_0$ is nonsoluble and
+$A_i=g^iA_0g^{-i}$ for some fixed $g\in H$.
+\end{cor}
+\begin{proof}
+Choose $1\ne a$ in the third abstract derived group of $A_0$.
+In the abstract group algebra $\F_p[A_0]$ the difference $a-1$ is a sum of a fixed
+number $l$ of products of three elements of the commutator ideal.
+Indeed the first derived group maps to $1$ modulo that ideal,
+and commutators of units congruent to $1$ modulo its $j$th
+power are congruent to $1$ modulo its $2j$th power. In fact
+$(1+u)(1+v)-(1+v)(1+u)=uv-vu$. Multiply on the left by
+the inverse of the reversed product. Thus $a-1$ lies in the
+fourth power, contained in the third. Ideal products are finite
+sums, with no topological closure, so $l$ does not depend on $t$.
+
+Use the action on $V=W_t(o)$ of dimension $m\le C(t+1)$.
+Fix $\epsilon>0$ with $\epsilon(1+\dist(o,o^g))<1/4$ and let
+$n=\lfloor\epsilon t\rfloor$. For $0\le i<n$ put
+$a_i=g^iag^{-i}\in A_i$. If $v$ is moved by $a$, then $v^{g^{-i}}$
+is moved by $a_i$, and
+\[
+  \dist(o,v^{g^{-i}})\le\dist(o,v)+i\dist(o,o^g)\le t/2
+\]
+for all sufficiently large $t$. Thus \eqref{deeprank} gives
+$\rk(a_i-1\mid V)\ge t/(2b)$ for every one of these indices.
+
+Take the algebra $\mathcal A_i$ spanned by the images of $A_i$
+on $V$ and let $D_i$ be as in Lemma~\ref{triple}. Pull the
+representation of $A_i$ back along $u\mapsto g^iug^{-i}$
+from $A_0$. Extending it linearly to $\F_p[A_0]$ carries each
+associative commutator into $D_i$. Hence, as operators on $V$,
+\[
+     a_i-1=\sum_{\nu=1}^l b_{i,\nu}c_{i,\nu}d_{i,\nu},
+     \qquad b_{i,\nu},c_{i,\nu},d_{i,\nu}\in D_i .
+\]
+This construction only uses the action of the $A_i\le H_0$.
+The conjugator $g$ need not act on $V$.
+
+Fix an integer $M>8blC$ with $M\ge3$ before increasing $t$.
+For $n\ge M$, a uniformly chosen $M$-subset of the indices
+contains any prescribed triple with probability
+$\binom M3/\binom n3$. Lemma~\ref{triple}(1) bounds the expected
+number of nonzero triple products with indices in the subset by
+$m^2\binom M3/\binom n3=O_M(1/t)$. For large $t$ this is less
+than one, so some $M$-subset $I$ has no such triple.
+Using subadditivity of rank and applying Lemma~\ref{triple}(2)
+for each fixed $\nu$, we obtain
+\[
+ \frac{Mt}{2b}\le\sum_{i\in I}\rk(a_i-1)
+   \le \sum_{\nu=1}^l\sum_{i\in I}
+        \rk(b_{i,\nu}c_{i,\nu}d_{i,\nu})
+   \le 2lm\le2lC(t+1).
+\]
+This is impossible for all sufficiently large $t$.
+\end{proof}
+
+\section{The centraliser lattice}\label{lattice}
+Recall that $K_v=H_v$ and that the ball stabilisers $B_j(v)$
+are taken in $H_0$. A subgroup is \emph{locally normal} if its
+normaliser is open. We shall use repeatedly the fact that an open
+subgroup meets any compact subgroup in a subgroup of finite index.
+
+Our aim is to prove that every element of the centraliser lattice
+of $H/\QZ(H)$ has finite orbit under conjugation. Here
+$\QZ(H)$ denotes the \emph{quasi-centre}, the subgroup of elements
+with open centraliser.
+
+\subsection{Soluble locally normal subgroups}
+
+\begin{lemma}\label{soluble}
+The group $B_1(v)$ contains no nontrivial finite or closed soluble
+subgroup locally normal in $H$. Moreover, $\QZ(H)\cap B_1(v)=1$.
+\end{lemma}
+\begin{proof}
+A nonidentity element of $B_1(v)$ has a first local movement at a
+vertex $u$, fixing a predecessor. If its centraliser is open,
+it centralises $B_s(u)$ for some $s\ge1$. The two lists at $u$
+and a neighbour $w$ then centralise $B_s(u,w)$. Propagation forces
+this open subgroup to be trivial, contrary to nondiscreteness.
+A finite locally normal subgroup lies in $\QZ(H)$, since the
+conjugation action of its open normaliser on a finite discrete group
+has open kernel. This also proves the finite subgroup assertion.
+
+Suppose that $B_1(v)$ contains a nontrivial closed soluble locally
+normal subgroup. The closure of its last nontrivial derived subgroup
+is abelian, locally normal and, by the preceding paragraph, infinite.
+Intersect it with a ball stabiliser at $v$ contained in its normaliser.
+The intersection is still infinite. Its $K_v$-conjugates are normal
+abelian subgroups of the same ball stabiliser, and there are finitely
+many of them by compactness of $K_v$.
+
+Their product is nilpotent. Indeed, for $k$ such factors let $N_j$
+be the product of the intersections of $j$ distinct factors and put
+$N_{k+1}=1$. Normality and commutativity within each factor give
+$[N_j,N_1]\le N_{j+1}$. The product is compact and normal in
+$K_v$, so its centre is a nontrivial closed abelian subgroup
+$A_v\unlhd K_v$ inside $B_1(v)$.
+
+Transport it to every vertex. Let $t\ge1$ be largest with
+$A_v\le B_t(v)$, write $\ell=t+1$ and at an edge $vw$ form
+\[
+ E=B_t(v,w),\qquad D_{vw}=\prod_z (A_z\cap E),\qquad
+ L_v=D_{vw}\cap B_{\ell}(v),
+\]
+where $z$ ranges over the union of the two spheres of radius $t$.
+The group $E$ fixes every indicated $z$ and thus normalises
+$A_z$. The factors are normal abelian in $E$, so $D_{vw}$ is nilpotent.
+For $\dist(v,z)=t$ we have
+\[
+              [B_{\ell}(v),A_z]\le B_{\ell}(v)\cap A_z\le L_v .
+\]
+Here $A_z$ fixes $v$, $B_{\ell}(v)$ fixes $z$ and
+$B_{\ell}(v)\le E$. Since $L_v\le B_{\ell}(v)$ this proves
+$[L_v,A_z]\le L_v$, so $A_z$ normalises $L_v$. The groups $A_z$
+with $\dist(v,z)=t$ generate a subgroup of $(H_0)_v$ normalised
+by $K_v$. By the choice of $t$, an element of some $A_z$ has its
+first local movement at $v$, after transport of the centre and the
+vertex of first movement. It fixes the preceding neighbour.
+Hence the generated group is transitive on $\mathcal T(v)$
+by~\eqref{rel}. Together with the arc stabiliser it generates
+$K_v$. The arc stabiliser also normalises $L_v$ by the construction
+of $D_{vw}$. Thus $L_v\unlhd K_v$ and equivariance makes $L_v$
+independent of $w$. It is nontrivial since otherwise a member
+of some $A_z$ moving a neighbour of $v$ would centralise
+$B_{\ell}(v)$ and belong to $\QZ(H)\cap B_1(z)$.
+Moreover $L_v$ is infinite by the finite subgroup exclusion.
+Intersecting the same $D_{vw}$ with both ball kernels gives
+\[
+             L_v\cap B_{\ell}(w)=L_w\cap B_{\ell}(v).
+\]
+Consequently $L_u\cap B_{\ell+s}(u)\le L_v$ for $\dist(u,v)\le s$,
+by following a path. At each step the element lies in both
+radius-$\ell$ kernels by the triangle inequality, so membership
+in the corresponding $L$ passes to the next vertex.
+Being a nontrivial subgroup of a nilpotent group, $L_v$ has
+nontrivial centre. Take $1\ne a\in Z(L_v)$ with first local
+movement at $u$, at distance $s$ from $v$. It centralises
+$L_u\cap B_{\ell+s}(u)$ and so do its $K_u$-conjugates. At an edge
+$uu'$ the two lists therefore centralise
+\[
+           L_u\cap B_{\ell+s}(u,u')=L_{u'}\cap B_{\ell+s}(u,u').
+\]
+This intersection is open in the infinite compact group $L_u$,
+hence nontrivial. Propagation gives the contradiction.
+\end{proof}
+
+\subsection{The quotient by the quasi-centre}
+Put $\Delta=\QZ(H)$, $P=H/\Delta$, and write $\pi\colon H\to P$.
+The normal subgroup $\Delta$ is discrete and closed, since by
+Lemma~\ref{soluble} it meets each coset of the open subgroup
+$B_1(v)$ in at most one element. In particular $\Delta\cap K_v$
+is finite. The group $\Delta\cap(H_0)_v$ acts semiregularly on
+$\mathcal T(v)$. Indeed a member fixing a neighbour is either in
+$B_1(v)$ or admits the same two lists of conjugates as in the
+proof of Lemma~\ref{soluble}. Thus
+\begin{equation}\label{qzarc}
+                   \Delta\cap(H_0)_{v,w}=1\qquad(v\sim w).
+\end{equation}
+The group
+$P$ is a compactly generated nondiscrete totally disconnected
+locally compact group with trivial quasi-centre. Indeed a lift
+of a quasi-central element has commutators in $\Delta$ with all
+sufficiently small elements. By continuity they are trivial on
+a smaller open subgroup. Thus the lift is in $\Delta$.
+The restriction of $\pi$ to $B_1(v)$ is a homeomorphism onto a
+compact open subgroup, which also verifies the local topological
+assertions.
+
+\begin{lemma}\label{cc}
+The group $P$ is noncompact. Every nontrivial closed normal subgroup
+is cocompact. No open finite-index subgroup of $P$ has an infinite
+compact normal subgroup.
+\end{lemma}
+\begin{proof}
+If $P$ were compact, the open subgroup $\pi(K_v)$ would have
+finite index, so $\Delta$ would have finitely many vertex orbits.
+It would follow that $\Delta$ is finitely generated. Indeed choose
+a finite connected vertex set $S$ containing $v$ and meeting every
+orbit. Only finitely many elements of $\Delta$ take a vertex of
+$S$ to a vertex at distance at most one from $S$, since vertex
+stabilisers in $\Delta$ are finite. These elements generate $\Delta$.
+To see this, cover successive vertices of a path from $v$ to
+$v^\delta$ by translates $S^{\delta_i}$, starting with $\delta_0=1$
+and ending with $\delta_m=\delta$. Each $\delta_{i+1}\delta_i^{-1}$
+belongs to the indicated finite set, as does $\delta$ itself if
+$v^\delta=v$. The intersection of the centralisers of these
+generators with the pointwise stabiliser of $S$ would be open
+in $H$ and would fix every translate of $S$ by $\Delta$ pointwise.
+This contradicts nondiscreteness.
+
+A discrete normal subgroup is in the quasi-centre. For a
+nondiscrete closed normal subgroup of $P$, intersect its
+preimage with $H_0$. The result is normal in $H$ and, by the local
+isomorphism on $B_1(v)$, meets
+every small ball kernel nontrivially. A first local movement
+gives a nonidentity local point fixer. By \eqref{rel} and
+transport the intersection has transitive local image at every
+vertex. This gives edge transitivity
+and hence compact quotient, since each coset of the
+preimage has a representative in a compact setwise edge stabiliser. Consequently $P$ has no nontrivial
+compact normal subgroup. If a finite-index open subgroup had an
+infinite compact normal subgroup, intersect that compact subgroup
+with the finite-index normal core of the open subgroup and take
+the product of the finitely many conjugates. They are all
+normal in the core and the intersection still has finite index
+in the infinite compact subgroup. This gives a
+nontrivial compact normal subgroup of $P$.
+\end{proof}
+
+\subsection{Local classes and disjointness}
+We use the centraliser lattice of Caprace, Reid and
+Willis~\cite{crw1,crw}. We give the arguments for the properties
+needed here, adapting the construction of commuting conjugates in
+\cite[Section~6]{crw} to $P$. Until the end of
+Lemma~\ref{orbitfinite} we write the action on classes on the left,
+so $g[D]=[gDg^{-1}]$.
+
+There is no nontrivial compact abelian locally normal subgroup
+of $P$. A finite one lies in $\QZ(P)$, since the kernel of the
+conjugation action of its open normaliser is open. An infinite
+one has infinite intersection with the compact open subgroup
+$\pi(B_1(v))$. This intersection is still locally normal and
+lifts via the topological isomorphism on $B_1(v)$ to contradict
+Lemma~\ref{soluble}. In particular each closed subgroup normal
+in a compact open subgroup and contained in it has trivial
+centre. Indeed the centre would itself be compact abelian and
+locally normal.
+
+For closed locally normal subgroups of $P$, write $[D]\le[E]$
+if $D\cap U\le E$ for some compact open subgroup $U$. Mutual
+inclusion defines \emph{local equivalence}. Equivalently, two
+subgroups are locally equivalent if their intersections with some
+compact open subgroup coincide. Intersecting the witnessing compact
+open subgroups shows that this defines a partial order on classes
+and that intersection gives the meet $\wedge$. The zero class
+consists of discrete subgroups, and the top class of open subgroups.
+Every finite
+list of classes has representatives that are closed normal
+subgroups of the same compact open group $U$. Take $U$ inside
+all the normalisers and intersect the original groups with $U$.
+Within $U$ a discrete normal subgroup is trivial, as it is
+normalised by an open group and each of its elements therefore
+has open centraliser in $P$.
+
+Define $\QC_P([D])$ to consist of the elements centralising
+$D\cap V$ for some compact open $V$, possibly depending on the
+element. This is a subgroup, independent of the representative.
+For $D\unlhd U$, $D\le U$ as above, we claim
+\begin{equation}\label{qcdom}
+                 U\cap\QC_P([D])=\C_U(D).
+\end{equation}
+For an element on the left shrink $V$ to an open normal
+subgroup of $U$, using the core of $V\cap U$. Now
+$\C_D(D\cap V)$ is normal in $U$ and intersects $D\cap V$ in
+its trivial centre. Hence it is finite, and therefore trivial.
+Both $D$ and $D\cap V$ are normal in $U$. Thus the commutator
+of an element of $\C_U(D\cap V)$ with any element of $D$ lies
+in $D\cap\C_U(D\cap V)=1$. This proves \eqref{qcdom}.
+Consequently $\QC_P([D])$ is closed, by looking on cosets of
+$U$, and is locally normal by equivariance.
+
+Write $\alpha^\perp=[\QC_P(\alpha)]$. This is the largest
+class disjoint from $\alpha$, where disjoint means meet zero.
+Indeed the intersection in $U$ of $D$ and its centraliser is
+trivial. Conversely for disjoint classes take representatives
+normal in the same compact open group. Their intersection is
+discrete and normal there, hence trivial, so they commute.
+
+The classes fixed by double complementation form the
+\emph{centraliser lattice} $\LC(P)$. To see that it is a Boolean
+algebra, observe that $\perp$ reverses order and
+$\alpha\le\alpha^{\perp\perp}$, so
+triple complementation equals single complementation. Thus
+double complementation is a closure operation, its fixed points
+are precisely the single complements, and they are closed under
+meets. Their join is
+$(\alpha^\perp\wedge\beta^\perp)^\perp$ by order reversal.
+Zero and top are interchanged and the complement laws follow.
+To check distributivity for fixed points, put
+\[
+ X=a\wedge(b\vee c),\qquad Y=(a\wedge b)\vee(a\wedge c).
+\]
+We have $Y\le X$. The class $X\wedge Y^\perp$ is disjoint from
+both $b$ and $c$, hence lies under $(b\vee c)^\perp$ and is
+zero. Thus $X\le Y^{\perp\perp}=Y$.
+Each class has open stabiliser since a normaliser fixes it.
+
+\subsection{Finite orbits on the centraliser lattice}
+A faithful action on the lattice would yield a sequence of
+pairwise commuting conjugates in $P$. We construct such a sequence
+and lift a tail of it to $H$ to apply Corollary~\ref{norow}.
+
+\begin{lemma}\label{orbitfinite}
+Every element of $\LC(P)$ has finite $P$-orbit.
+\end{lemma}
+\begin{proof}
+Suppose the action is faithful. Call a group element supported
+on $\beta$ if it fixes every class of the Boolean algebra below
+$\beta^\perp$. In particular it preserves $\beta$.
+For a compact open subgroup $U$ of $P$ and $0\ne\beta\in\LC(P)$
+the group
+\[
+                 R_U(\beta)=U\cap\QC_P(\beta^\perp)
+\]
+is an infinite compact locally normal subgroup of class $\beta$.
+Every element of $R_U(\beta)$ is supported on $\beta$. Indeed a
+representative of a class below $\beta^\perp$ may be restricted
+to lie in the open part of a representative of $\beta^\perp$
+centralised by that element. Elements supported on disjoint
+classes commute. To see this, decompose each Boolean element into
+its meets with the two supports and with the complement of their
+join. The two permutations commute on each of the three parts,
+so faithfulness gives the assertion.
+
+For each open subgroup $V\le U$ there is a finite $U$-invariant
+partition $\mathcal P$ of the top into nonzero Boolean elements
+whose action kernel in $U$ lies in $V$. For every element of
+$U\setminus V$ choose a class it moves. Movement is open, so
+compactness gives a finite list detecting all such elements.
+Their $U$-orbits are finite by openness of stabilisers. Take
+the atoms of the finite algebra they generate, allowing the
+one-part partition if the list is empty. If a member of $U$
+supported on $\beta$ moves a part $\gamma$, then
+$\gamma<\beta$. Indeed $\gamma\wedge\beta^\perp$ would be fixed
+and lie in two distinct parts, so is zero. The image of $\gamma$
+is also contained in $\beta$ and is disjoint from $\gamma$.
+
+A compact generating set of $P$ meets only finitely many cosets
+of $U$. Hence $P=\gen{U,X}$ for some finite symmetric set $X$.
+Apply the partition construction with
+\[
+                  V=U\cap\bigcap_{x\in X}x^{-1}Ux .
+\]
+The core $\bigcap_{g\in P}gUg^{-1}$ is closed in $U$, hence
+compact, and is normal in $P$. It is trivial by Lemma~\ref{cc} and
+noncompactness of $P$. For any nonzero $\beta$, some conjugate of
+$R_U(\beta)$ must therefore leave $U$. Conjugate successively
+by letters of $U\cup X$ and stop just before the first exit.
+The last subgroup $D'=hR_U(\beta)h^{-1}$ still contained in $U$
+satisfies $xD'x^{-1}\nleq U$ for a letter $x\in X$, since conjugation
+by $U$ cannot cause an exit. Thus $D'\nleq V$.
+An element of $D'$ moves a part $\gamma$ of the partition, and
+$D'$ is supported on $h\beta$. We obtain $h^{-1}\gamma<\beta$.
+
+Start with a part $\gamma_0$ and iterate this construction with
+$\beta=\gamma_i$, obtaining $h_i^{-1}\gamma_{i+1}<\gamma_i$.
+If $\gamma_l=\gamma_k$ with $k<l$, then
+\[
+        h_k^{-1}h_{k+1}^{-1}\cdots h_{l-1}^{-1}\gamma_k<\gamma_k .
+\]
+Such a repetition exists by finiteness. Write this last inequality
+as $g\alpha<\alpha$.
+
+The classes $\beta_i=g^i(\alpha\wedge(g\alpha)^\perp)$ for
+$i\ge0$ are nonzero and pairwise disjoint. For any open
+$V\le U$, all elements of $U$ supported on $\beta_i$ lie
+in $V$ for all sufficiently large $i$. Otherwise infinitely
+many disjoint $\beta_i$ would each contain a part of the same
+finite partition for $V$. First use $V=U\cap g^{-1}Ug$ to
+choose a starting index $i_0$. With $D=R_U(\beta_{i_0})$,
+induction then keeps $g^jDg^{-j}$ in $U$ for all $j\ge0$,
+since the $j$th group is supported on $\beta_{i_0+j}$.
+Now varying $V$ shows uniform convergence of these groups
+to the identity. They commute pairwise by disjointness.
+
+Choose $s\in H$ lifting $g$. Put $U'=B_1(o)\cap s^{-1}B_1(o)s$,
+so $U'$ is compact open and $sU's^{-1}\le B_1(o)$. For all sufficiently
+large $j$, the whole group $D_j=g^jDg^{-j}$ lies in $\pi(U')$.
+Define $\widehat D_j=(\pi|_{U'})^{-1}(D_j)$ for these $j$.
+This is an infinite compact subgroup of $U'$ normalised by
+\[
+       (\pi|_{U'})^{-1}\big(\pi(U')\cap\N_P(D_j)\big).
+\]
+The latter subgroup is open in $H$, because $D_j$ is locally normal
+in $P$, the restriction $\pi|_{U'}$ is a topological isomorphism
+onto its image and $U'$ is open in $H$.
+
+Both $s\widehat D_js^{-1}$ and $\widehat D_{j+1}$ lie inside
+$B_1(o)$ and have image $D_{j+1}$. Injectivity on $B_1(o)$ gives
+equality of these two subgroups. The same injectivity shows that
+distinct lifts commute, since the commutators lie in $B_1(o)$
+and have trivial image. Reindexing this tail from zero now
+contradicts Corollary~\ref{norow}, because its first group is
+nonsoluble by Lemma~\ref{soluble}.
+
+Thus the kernel of the action is nontrivial. It is closed,
+so the quotient is compact by Lemma~\ref{cc}. Open stabilisers
+give finite orbits.
+\end{proof}
+
+\section{Reduction to a smaller tree}\label{components}
+We now use the minimality of the valency. The obstruction to the
+following proposition will supply a finite family of partitions
+of each neighbour set. We use the atoms of a finite Boolean
+subalgebra of $\LC(P)$ to index these partitions, and call such
+an index a \emph{mark}.
+
+\begin{prop}\label{incompatible}
+In $H$ there are no two commuting infinite compact locally normal
+subgroups.
+\end{prop}
+
+\subsection{A block for the stabiliser of a mark}
+We first isolate the finite permutation group argument.
+Let $(L,L_0)$ satisfy~\eqref{rel} on $\Omega$. For a subset
+$Y\subseteq\Omega$ write $X_Y$ for its setwise stabiliser in a
+permutation group $X$ on $\Omega$.
+
+\begin{lemma}[Choice of a block]\label{choice}
+Suppose $L$ permutes by conjugation a family $(R_i)_{i\in I}$ of distinct subgroups
+of $L_0$, with at least two indices. Suppose that the $R_i$
+normalise each other, their product $R$ fixes all indices
+and is transitive, and every
+\[
+                        Q_i=\prod_{j\ne i}R_j
+\]
+is intransitive. Suppose also that $L$ is transitive on the
+indices. Write $L_i$ for the index stabiliser, $L_{i,y}$ for its
+stabiliser of a point $y$ and $L_{i,Y}$ for its setwise stabiliser
+of $Y$.
+For each $i$ there is an $L_i$-invariant partition of $\Omega$,
+equivariant in $i$, with the following properties. For a part $Y$
+containing $y$ put $U=(R_i)_Y$, the setwise stabiliser.
+\begin{enumerate}
+\item $1<|Y|<|\Omega|$, $U$ is transitive on $Y$, and
+$U Q_i$ is transitive on $\Omega$.
+\item No nonidentity element of $R_i$ fixes $Y$ pointwise.
+\item The pair $\big((L_{i,Y})^Y,U^Y\big)$ satisfies \eqref{rel}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $\Lambda_i=\Omega/Q_i$, the set of $Q_i$-orbits, and let
+$C_i$ be the kernel of $R_i$ on $\Lambda_i$. It is normal in
+$L_i$. The group $\gen{C_j:j\in I}$ is normal in $L$, lies in
+$L_0$, and acts trivially on $\Lambda_i$ for every $i$.
+Indeed $C_j\le Q_i$ for $j\ne i$. Since $|\Lambda_i|>1$,
+this group is semiregular on $\Omega$ by \eqref{rel}.
+
+Fix $i\in I$ and $y\in\Omega$. Choose $U$ minimal by inclusion
+among the subgroups satisfying
+\begin{equation}\label{minchoice}
+ (R_i)_y\le U\le R_i,\qquad
+ U\text{ is normalised by }L_{i,y},\qquad
+ UQ_i\text{ is transitive on }\Omega .
+\end{equation}
+The group $R_i$ is a candidate. Put $Y=y^U$.
+The group $L_{i,y}$ preserves $Y$. Any member of $L_i$ sending
+$y$ into $Y$ belongs to $L_{i,y}U$ and so preserves $Y$.
+In particular if $Y^g\cap Y\ne\varnothing$ with $g\in L_i$,
+choose $u\in U$ with $y^{ug}\in Y$. Then $ug$ preserves $Y$,
+and so does $g$. Thus $Y$ is a block for $L_i$, with
+$L_{i,Y}=L_{i,y}U$ and $(R_i)_Y=U$ since $(R_i)_y\le U$. Its translates form the
+partition since $R\le L_i$ is transitive. Transport this one
+partition by $L$ to the other indices. Invariance under $L_i$
+makes the transport well defined, including when several minimal
+choices are possible.
+
+Since $\Omega=y^{UQ_i}=Y^{Q_i}$, the orbit $Y$ meets every
+$Q_i$-orbit. Also $R_i$ is intransitive since it is contained
+in $Q_j$ for $j\ne i$. This proves the size assertions.
+An element of $R_i$ fixing $Y$ pointwise induces the identity
+on $\Lambda_i$. It belongs to $C_i$ and fixes $y$, so is trivial.
+
+Finally $U\unlhd L_{i,Y}$ because $R_i\unlhd L_i$ and
+$U=R_i\cap L_{i,Y}$. Let $B^*\unlhd(L_{i,Y})^Y$ be
+contained in $U^Y$ and have a nonidentity element fixing a point.
+The restriction $U\to U^Y$ is an isomorphism by (2). Take $B$
+to be the preimage of $B^*$ under this isomorphism. The restriction
+commutes with conjugation by $L_{i,Y}$, and $U$ is normal in this
+group. Thus $B$ is normalised by $L_{i,Y}$. A nontrivial point
+fixer in $B^*$ lifts to a nonidentity member of $B$ fixing that
+same point of $\Omega$. Since $UQ_i$ is transitive,
+\[
+                     L_i=L_{i,y}UQ_i=L_{i,Y}Q_i .
+\]
+Thus $BQ_i\unlhd L_i$, since its image in $L_i/Q_i$
+is normal there by the surjection from $L_{i,Y}$. Every $L$-conjugate of $B$ is in
+$BQ_i$ since conjugating outside $L_i$ puts $B$ inside another
+$R_j$. The normal closure is contained in $L_0$ and contains
+a nonidentity point fixer, hence is transitive by \eqref{rel}.
+It follows that $BQ_i$ is transitive. The group
+$B(R_i)_y$ is a subgroup of $U$ satisfying~\eqref{minchoice}.
+Indeed $(R_i)_y$ normalises $B$, both are normalised by
+$L_{i,y}$, and their product with $Q_i$ contains $BQ_i$.
+By minimality $U=B(R_i)_y=(R_i)_yB$, so $B$ is transitive on $Y$.
+This proves the last assertion.
+\end{proof}
+
+\subsection{From the centraliser lattice to local partitions}
+We prove Proposition~\ref{incompatible} by contradiction.
+Recall that $\pi\colon H\to P$ has kernel $\Delta=\QZ(H)$ and
+$\Delta\cap B_1(v)=1$.
+Suppose $H$ has two commuting infinite compact locally normal
+subgroups. Intersect them with $B_1(o)$ and map into $P$.
+Each intersection has finite index in the corresponding compact
+group, and $\pi$ is injective there. The images are normalised
+by the images of open subgroups, which are open since $\pi$ is
+a quotient map. Thus the images are still infinite compact
+locally normal subgroups. Let $\alpha$ and $\beta$ be their local
+classes. Both are nonzero. The two images commute, so their
+intersection is compact abelian and locally normal, hence trivial.
+It follows that $0<\beta\le\alpha^\perp$. Since
+$\alpha\wedge\alpha^\perp=0$ and $\alpha\ne0$, the class
+$\alpha^\perp$ is a nonzero proper element of $\LC(P)$.
+By Lemma~\ref{orbitfinite}, the translates of $\alpha^\perp$
+generate a finite invariant Boolean subalgebra with a set $I$
+of at least two atoms. Use the right action
+on $I$ from now on, so $i^s$ is given by left conjugation by
+$\pi(s)^{-1}$ for $s\in H$. Let
+\[
+     J=H_0\cap\ker(H\curvearrowright I),\qquad
+     \bar J=\pi(J).
+\]
+Then $J$ and $\bar J$ are open normal subgroups of finite index
+in $H$ and $P$, respectively. For
+$i\in I$ put
+\[
+ D_i=\bar J\cap\QC_P(i^\perp),\qquad
+ P_{i,x}=J_x\cap\pi^{-1}(D_i),\qquad
+ R_{i,x}=P_{i,x}^{\mathcal T(x)} .
+\]
+The $D_i$ are closed normal subgroups of $\bar J$ with classes $i$,
+since the classes are fixed by $\bar J$ and the complement
+operation on $\LC(P)$ is involutive. They are permuted
+equivariantly. For $i\ne j$ the intersection $D_i\cap D_j$ is
+discrete by disjointness of the atoms and normal in $\bar J$,
+hence trivial by $\QZ(P)=1$. Consequently $[D_i,D_j]=1$.
+All $P_{i,x}$ are infinite since $\pi(J_x)\cap D_i$ is open
+in the nondiscrete group $D_i$. They are normal in $J_x$ and
+are transported equivariantly in the two subscripts. On an edge
+$xy$ we have the exact equality
+\begin{equation}\label{common}
+                   P_{i,x}\cap K_y=P_{i,y}\cap K_x.
+\end{equation}
+Indeed both sides are $J\cap K_x\cap K_y\cap\pi^{-1}(D_i)$.
+
+The product $R_x=\prod_i R_{i,x}$ is normal in the full
+local group and contained in $L_0$. Start with a nonidentity
+member of $P_{i,u}\cap B_1(u)$, which exists since $P_{i,u}$ is
+infinite and $B_1(u)$ is open. At a first movement it still
+belongs to the group with the same mark by \eqref{common},
+and induces a nonidentity local permutation fixing a point.
+Transporting to $x$ gives such a permutation in $R_x$.
+Hence $R_x$ is transitive by \eqref{rel},
+as is the local image of $J_x$.
+
+If the product omitting $i$ were transitive at $x$, we would have
+\[
+               J_x=\Big(\prod_{j\ne i} P_{j,x}\Big)J_{x,y}.
+\]
+The infinite compact subgroup $\pi(P_{i,y})$ is normalised by
+$\pi(J_y)$ and centralised by each $\pi(P_{j,x})$ for $j\ne i$,
+so would be normalised also by $\pi(J_x)$. The group $\gen{J_x,J_y}$
+is transitive on edges and has index at most two in $J$, since
+it contains the pointwise edge stabiliser of $J$. This contradicts
+Lemma~\ref{cc}, applied to the open finite-index image of
+$\gen{J_x,J_y}$ in $P$. Here $\pi(P_{i,y})$ is infinite since
+it equals $\pi(J_y)\cap D_i$. In particular all the $R_{i,x}$ are distinct,
+since a repeated factor could be omitted. Also $K_x$ is
+transitive on $I$, since the product on the orbit containing a
+factor with a nonidentity local point fixer is normal in $L$,
+contained in $L_0$ and hence transitive. A proper orbit would
+then allow omission of any index outside it.
+
+For $g\in K_x$ let $\bar g$ be its local permutation. Equivariance
+gives
+\[
+                     R_{i^g,x}=R_{i,x}^{\bar g}.
+\]
+If $\bar g=1$, the right side is $R_{i,x}$, so distinctness gives
+$i^g=i$ for every $i$. Thus the action of $K_x$ on $I$ factors
+through $L$. The groups $R_{i,x}$ normalise one another since
+the $P_{i,x}$ are normal in $J_x$, and $R_x$ fixes every mark
+since it is induced by a subgroup of $J_x$. Hence at each vertex
+the hypotheses of Lemma~\ref{choice} hold.
+
+\subsection{The marked subtree and its kernel}
+Choose the partitions of Lemma~\ref{choice} at $x$ and transport
+them equivariantly to the other vertices under $H$. For one
+fixed $i$ and an edge $xy$, take the subtree $\Sigma$ obtained
+by allowing, at each step, the part of the $i$th partition
+containing the incoming neighbour. Equivalently, two incident edges are linked if they lie
+in one part at their common vertex. Take the equivalence class
+of $xy$ generated by these links. There is only one part used
+at each vertex of the class. Indeed after deleting that vertex
+the incident edges lead into distinct components. Hence a sequence
+of links between two such edges must connect them within the
+same part. In particular restarting at any edge of $\Sigma$ gives
+the same subtree. Since $H$ is vertex-transitive, $K_x$ is transitive
+on the marks and $R_x$ fixes all marks and is transitive on
+$\mathcal T(x)$, the subtree has constant valency $\delta$.
+By Lemma~\ref{choice}(1), $1<\delta<d$.
+
+Let $E$ be the stabiliser in $H$ of both $i$ and $\Sigma$.
+Write $Y$ for the part of the $i$th partition at $x$ containing
+$y$. A member of $K_x$ lies in $E_x$ precisely when it preserves
+$i$ and $Y$, by the construction of $\Sigma$. Hence
+$E_x^Y=M:=(L_{i,Y})^Y$. For $v\in\Sigma$ set
+\[
+                     C(v)=P_{i,v}\cap E_v .
+\]
+At $x$ this is the preimage in $P_{i,x}$ of $U=(R_{i,x})_Y$.
+It has finite index in $P_{i,x}$ and hence is infinite.
+The groups $C(v)$ are $E$-equivariant and each is transitive on
+$\Sigma(v)$. As every element of $P_{i,x}$ fixing $y$ preserves
+$i$ and $Y$, we have
+\begin{equation}\label{agree}
+             C(x)\cap K_y=P_{i,x}\cap K_y
+                       =P_{i,y}\cap K_x=C(y)\cap K_x .
+\end{equation}
+The stabiliser $K_x\cap K_y$ is transitive on the marks.
+To move one mark to another choose an element of $K_x$ and
+correct the image of $y$ using $J_x$, which fixes every mark.
+Thus a reversal of $xy$ can be corrected to preserve $i$ and
+then lies in $E$. Since $\gen{C(x),C(y)}$ is edge-transitive
+on $\Sigma$, it follows that $E$ is arc-transitive on $\Sigma$.
+
+\subhead{Faithfulness of $C(x)$ on $\Sigma$.}
+Let $F$ be the kernel of $C(x)$ on $\Sigma$. By \eqref{agree}
+any element of $F$ fixes $y$ and belongs to $C(y)$. It fixes
+all of $\Sigma$, so it is in the kernel of $C(y)$ there. The same
+argument in reverse gives equality of the kernels. Thus both $C(x)$
+and $C(y)$ normalise $F$.
+
+At each end $v$ the local permutation of an element of $F$ belongs
+to $R_{i,v}$ and fixes the chosen part pointwise. Lemma~\ref{choice}(2)
+forces it to fix the \emph{full} star. Moreover $F\le J\le H_0$, so
+$F\le B_1(x)\cap B_1(y)$. For $j\ne i$,
+\[
+ \begin{aligned}
+ [P_{j,x},F]&\le\Delta &&\text{since }[\pi(P_{j,x}),\pi(F)]
+                                      \le[D_j,D_i]=1,\\
+ [P_{j,x},F]&\le B_1(x) &&\text{since }P_{j,x}\le K_x
+                                      \text{ and }B_1(x)\unlhd K_x.
+ \end{aligned}
+\]
+Since $\Delta\cap B_1(x)=1$, the group $P_{j,x}$ centralises
+$F$, and similarly at $y$. Together $C(x)$ and the $P_{j,x}$
+for $j\ne i$ induce $UQ_i$ on $\mathcal T(x)$, which is transitive
+by Lemma~\ref{choice}(1). Thus $F$ fixes $x,y$ and is normalised
+by groups transitive on $\mathcal T(x)$ and $\mathcal T(y)$,
+respectively. Propagation on $\mathcal T$ gives $F=1$.
+
+\subsection{Two compatible homomorphisms}\label{maps}
+The distinguished subgroup of $M$ in Lemma~\ref{choice}(3) is
+$U^Y$. To apply induction we must realise it as the local image of
+a normal subgroup of uniformly bounded index. We first construct
+two homomorphisms on the vertex and edge stabilisers in $E$ and
+then transfer them to the approximating groups.
+
+Let $e=\{x,y\}$, $E_e=E_{\{x,y\}}$ and $E_{xy}=E_x\cap E_y$, and set
+$m=[M:U^Y]$. The group $C(x)$ is normal in $E_x$ by equivariance.
+Put
+\[
+  N_x=\ker(E_x\longrightarrow M/U^Y),\qquad
+  B=N_x\cap N_y,\qquad D=E_e/B ,
+\]
+where $N_y$ is defined analogously using $C(y)^{\Sigma(y)}$
+in $E_y^{\Sigma(y)}$. Any reversal in $E_e$ interchanges $N_x$
+and $N_y$.
+Thus $B\le E_{xy}$ is normal in $E_e$. As $[E_x:N_x]=
+[E_y:N_y]=m$, we have
+\begin{equation}\label{cost}
+                     |D|\le 2m^2.
+\end{equation}
+Indeed $E_{xy}/B$ embeds in the product of the two quotients
+and $[E_e:E_{xy}]=2$.
+
+Let $\theta_e\colon E_e\to D$ be the quotient map. Transitivity of
+$C(x)$ on $Y$ and~\eqref{agree} give
+\[
+  E_x=C(x)E_{xy},\qquad C(x)\cap E_{xy}=C(y)\cap E_{xy}\le B,
+\]
+where the inclusion follows from $C(v)\le N_v$ for $v=x,y$.
+Since $C(x)\unlhd E_x$, inclusion induces an isomorphism
+$E_{xy}/(C(x)\cap E_{xy})\cong E_x/C(x)$. The restriction of
+$\theta_e$ to $E_{xy}$ therefore extends to a homomorphism
+$\theta_x\colon E_x\to D$ given by
+\[
+             \theta_x(ca)=aB\qquad (c\in C(x),\ a\in E_{xy}).
+\]
+In particular $\theta_x$ and $\theta_e$ agree on $E_{xy}$.
+Here $B$ is normal in $E_e$ but need not be normal in $E_x$
+(see Section~\ref{test}).
+
+Now $\theta_x(ca)=1$ precisely when $a\in B$, so
+\[
+                 C(x)\le \ker\theta_x=C(x)B\le N_x .
+\]
+On $Y$ the left and right groups both induce $U^Y$, by the
+definition of $C(x)$ and $N_x$, respectively. Consequently
+\begin{equation}\label{select}
+                       (\ker\theta_x)^Y=U^Y .
+\end{equation}
+
+The pointwise stabiliser in $E_e$ of the two stars at $x$ and $y$
+in $\mathcal T$ is contained in $B$. The same holds for the
+pointwise stabiliser in $E_x$ of $\mathcal B_2(x)$. Consequently
+both homomorphisms factor through finite permutation groups.
+This allows us to transfer the maps without having to reconstruct
+$C(x)$ in the approximating actions.
+
+\subsection{Transport of the local partitions}
+At a vertex $v$ take the unordered family of the subgroups
+$R_{i,v}$, each equipped with the corresponding partition of
+$\mathcal T(v)$. Across the edge $xy$ match the two families by
+equal marks. The family at $x$ is invariant under $K_x$, and
+the matching is preserved by the setwise edge stabiliser, including
+reversals. These conditions concern only the permutations induced
+on one star and on the union of two adjacent stars. By
+Section~\ref{limits} they hold in $G_n$ for all sufficiently large $n$.
+Transport the family at $x$ to every vertex and the matching across
+$xy$ to every edge by $G_n$. The two invariances make this
+well defined, and a reversal identifies the transported family
+at $y$ with the prescribed one.
+
+Let $I_v$ denote the family at $v$,
+and write $m_{v,w}\colon I_v\to I_w$ for the matching at an edge.
+We have $m_{w,v}=m_{v,w}^{-1}$. Identify $I$ with $I_x$ and define
+$\lambda_v:I\to I_v$ by composing the matchings along the unique
+path from $x$ to $v$. Cancellation of opposite traversals gives
+$m_{v,w}\circ\lambda_v=\lambda_w$ for every adjacent pair.
+If $g\in G_n$ induces $g_v:I_v\to I_{v^g}$, preservation of the
+matching says
+\[
+    g_w\circ m_{v,w}=m_{v^g,w^g}\circ g_v .
+\]
+Here $\circ$ denotes ordinary function composition, with the rightmost
+map applied first. It follows that
+$\lambda_{v^g}^{-1}\circ g_v\circ\lambda_v$ is the same permutation
+of $I$ at adjacent vertices, hence everywhere. As the local maps
+compose under multiplication in $G_n$, this gives a right action
+of $G_n$ on $I$. In particular, fixation of a mark can be tested
+at a single vertex.
+
+Let $\Sigma_n$ be the subtree through $xy$ defined by $i$ and
+let $E_n$ stabilise both $i$ and $\Sigma_n$ in $G_n$.
+An element of $(G_n)_x$ belongs to $(E_n)_x$ precisely when it
+preserves $i$ and $Y$. Thus $((E_n)_x)^Y=M$. As before,
+the subgroup $R$ of the local group is transitive and fixes
+all marks, so a reversal can be corrected to preserve $i$.
+The two endpoint stabilisers are locally transitive on $\Sigma_n$.
+Together with the corrected reversal they give arc transitivity.
+
+On each fixed ball the subtrees $\Sigma_n$ eventually agree
+with $\Sigma$. Indeed at finitely
+many vertices we can use transporters agreeing with those
+of $H$ on all the relevant stars, by the stabilised lists.
+In particular the orders of the images of $(E_n)_x$ on
+$\Sigma_n$ tend to infinity. Any fixed finite list of distinct
+members of $C(x)$ is distinguished on a finite part of $\Sigma$
+by the kernel argument. Approximating them on a large enough
+ball retains both their membership in $(E_n)_x$ and the
+distinguishing restrictions.
+
+\subsection{Transfer of the homomorphisms and completion of the induction}
+Put $S_x=\mathcal B_2(x)$ and
+$S_e=\mathcal B_1(x)\cup\mathcal B_1(y)$ in $\mathcal T$.
+Write $\bar\theta_x$ and $\bar\theta_e$ for the maps induced by
+$\theta_x$ and $\theta_e$ on the respective finite permutation
+groups. Membership in $E_x$ is determined in $K_x$ by preservation of
+$i$ and $Y$. Membership in $E_e$ is determined in the setwise edge
+stabiliser by preservation of $i$. Testing these conditions on the
+stabilised restrictions with $x$ sent to $x$ or to $y$ gives, for
+all sufficiently large $n$, the equalities in the following maps.
+\[
+\begin{aligned}
+ (E_n)_x &\longrightarrow ((E_n)_x)^{S_x}
+        = E_x^{S_x} \xrightarrow{\bar\theta_x} D,\\
+ (E_n)_e &\longrightarrow ((E_n)_e)^{S_e}
+        = E_e^{S_e} \xrightarrow{\bar\theta_e} D .
+\end{aligned}
+\]
+To check compatibility, take $a\in(E_n)_{xy}$ and choose $g\in E_x$
+agreeing with $a$ on $S_x$. Then $g$ fixes $y$, so $g\in E_{xy}$.
+Since $S_e\subseteq S_x$, the same $g$ represents $a$ for the
+edge map. The two values on $a$ are $\theta_x(g)$ and
+$\theta_e(g)$, which are equal.
+
+After subdividing the edges of $\Sigma_n$, the edge joining $x$
+to the midpoint of $xy$ is a fundamental domain for $E_n$.
+Indeed $E_n$ is arc-transitive on $\Sigma_n$. The structure theorem
+for groups acting on trees~\cite[Chapter~I, \S\S4--5]{serre} gives
+\[
+                 E_n=(E_n)_x*_{(E_n)_{xy}}(E_n)_e .
+\]
+This description applies to the action of $E_n$ before passage
+to its faithful image. By the universal property of the amalgam,
+the two maps extend to a homomorphism $\theta_n\colon E_n\to D$.
+At $x$, restriction to $S_x$ determines both the permutation of $Y$
+and the value of the map. The equality of the restriction groups
+and~\eqref{select} therefore give
+\[
+                   ((E_n)_x\cap\ker\theta_n)^Y=U^Y .
+\]
+
+Let $Z_n$ be the kernel of $E_n$ on $\Sigma_n$. In the faithful
+action of $E_n/Z_n$, the image of $\ker\theta_n$ is normal of index
+\[
+                   [E_n:Z_n\ker\theta_n]\le |D|\le2m^2.
+\]
+The two local actions are $M$ and $U^Y$, since a lift of a vertex
+stabiliser element fixes the same vertex in $\mathcal T$.
+They satisfy~\eqref{rel} by Lemma~\ref{choice}(3). The vertex
+stabilisers in $E_n/Z_n$ are finite, being images of subgroups
+of $(G_n)_x$, and their orders tend to infinity by faithfulness
+of $C(x)$ on $\Sigma$ and the preceding approximation argument.
+This contradicts the choice of $d$, since $\delta<d$ and $2m^2$
+is fixed. This proves Proposition~\ref{incompatible}.\qed
+
+\section{Fixed elements in \texorpdfstring{$\mathcal D$}{D}}\label{central}
+Return to the projection $\rho\colon\HH\to H$. For $D\le\HH$ use
+$\C_{\mathcal D}(D)$ to denote the subgroup of $\mathcal D$
+fixed pointwise by $D$. This notation refers to the action of
+$\HH$ by automorphisms of $\mathcal D$.
+
+\begin{prop}\label{thin}
+If $D$ is a compact locally normal subgroup of $\HH$ with
+$\rho(D)$ infinite, then $\C_{\mathcal D}(D)$ is finite.
+\end{prop}
+\begin{proof}
+We first show that a finite intersection of compact locally normal
+subgroups with infinite tree image still has infinite tree image.
+We take commutators in $\HH$ before projecting to $H$.
+
+Let $D_1,D_2$ be two such subgroups. Choose a compact open
+subgroup $V$ contained in
+$\N_{\HH}(D_1)\cap\N_{\HH}(D_2)\cap\rho^{-1}(B_1(o))$.
+Put $D_i'=D_i\cap V$. Both are normal in $V$, and both have
+infinite image because $[D_i:D_i']$ is finite. The group
+\[
+           R=\overline{[D_1',D_2']}\le D_1'\cap D_2'
+\]
+is normal in $V$. Its image is normalised by $\rho(V)$, which is
+open in $H$. If $\rho(R)$ were finite, it would be a finite locally
+normal subgroup in $B_1(o)$ and therefore trivial by
+Lemma~\ref{soluble}. The infinite compact locally normal groups
+$\rho(D_1')$ and $\rho(D_2')$ would then commute, contrary to
+Proposition~\ref{incompatible}. Thus $\rho(R)$ is infinite.
+Since $D_1\cap D_2$ is itself compact and locally normal, induction
+proves the claim.
+
+\subhead{Growth under intersection.}
+For $t\ge0$ put $E_t=F_t(o)\cap\C_{\mathcal D}(D)$.
+Since $\rho(D)$ is infinite and $B_1(o)$ is open, choose $a\in D$
+with $1\ne\rho(a)\in B_1(o)$. At a first local movement of $\rho(a)$
+form the two lists of Subsection~\ref{lists}. Lift the conjugating
+elements to $g_1,\ldots,g_b\in\HH$, repeating entries if necessary.
+Every element of $\bigcap_j E_t^{g_j}$ is fixed by all $a^{g_j}$.
+Lemma~\ref{limitslemma}(2) gives $\bigcap_j E_t^{g_j}=1$. Put
+\[
+      Y=\gen{E_t^{g_j}:1\le j\le b},\qquad D'=\bigcap_j D^{g_j}.
+\]
+Then $Y\le F_{t+c}(o)\cap\C_{\mathcal D}(D')$, where
+$c=\max_j\dist(o,o^{g_j})$ by \eqref{inclusions}. The index
+of an intersection is at most the product of the indices.
+Consequently
+\[
+              |Y|\le (|Y|/|E_t|)^b,\qquad
+              \log |Y|\ge \frac b{b-1}\log |E_t|.
+\]
+For any such group $D$ write
+\[
+ \alpha(D)=\limsup_{t\to\infty}
+     \frac{\log|F_t(o)\cap\C_{\mathcal D}(D)|}{t}.
+\]
+The conjugators were chosen before $t$ varied. Thus $D'$ and the
+shift $c$ are fixed when taking this upper limit. The inclusion for
+$Y$ and $t/(t+c)\to1$ give
+\[
+                \alpha(D')\ge \frac{b}{b-1}\alpha(D).
+\]
+The intersection claim allows us to repeat the argument. Each
+shift may depend on the groups at that step. If $\alpha(D)>0$,
+a finite number of steps would give a value greater than $C$,
+contrary to $|F_t(o)|\le 2^{C(t+1)}$. Hence $\alpha(D)=0$.
+
+\subhead{From zero growth to finiteness.}
+Put $O=\KK_o\cap\N_{\HH}(D)$, an open subgroup of the compact
+group $\KK_o$. If $z\in\C_{\mathcal D}(D)$ and $m=|z^{\KK_o}|$,
+then $z^O\subseteq\C_{\mathcal D}(D)$ by normalisation. A decomposition
+of $\KK_o$ into right cosets of $O$ shows that
+$m\le[\KK_o:O]|z^O|$.
+If the fixed group were infinite, Lemma~\ref{limitslemma}(1)
+would give fixed elements with arbitrarily large orbit sizes $m$.
+By the same lemma, the whole $O$-orbit lies in
+$E_{\lceil C(1+\log m)\rceil}$ and has size at least
+$m/[\KK_o:O]$, contradicting the zero upper limit since
+$(\log m-\log[\KK_o:O])/\lceil C(1+\log m)\rceil\to 1/C$.
+\end{proof}
+
+\section{A stationary distribution on critical paths}\label{law}
+We shall contradict Proposition~\ref{thin} by constructing a compact
+locally normal subgroup of $\HH$ with infinite tree image fixing
+infinitely many elements of $\mathcal D$. These fixed elements
+will arise from commutators along critical paths.
+
+\subsection{Rooted paths}
+A rooted line is an oriented doubly infinite geodesic
+$(v_k)_{k\in\Z}$ with $v_0=o$. Its window of radius $k$ is the
+segment from $v_{-k}$ to $v_k$. A cylinder event is one determined
+by a finite window.
+
+In the $n$th approximating group, choose uniformly an oriented
+critical path $x_0,\ldots,x_r$ with $x_0=o$, so $V_{x_r}$ acts
+nontrivially on $\mathcal T(x_0)$. Independently choose $i$
+uniformly from $\{0,\ldots,r\}$. Send $x_i$ to $o$ by a transporter
+followed by an independent uniform element of $(G_n)_o$. Write
+the resulting path as $(v_{-i},\ldots,v_{r-i})$, with $v_0=o$.
+
+For \emph{fixed} $i$ the resulting law is uniform among critical
+paths with $x_i=o$. To verify this, take a $G_n$-orbit $\mathcal O$
+of directed critical paths and let $s_{\mathcal O}$ be the order of
+the pointwise stabiliser of any path in that orbit. The paths in
+$\mathcal O$ with $x_i=o$ form one orbit under $(G_n)_o$, since
+any element taking one such ordered path to another fixes $o$.
+Their number is
+\[
+           \#\{(x_0,\ldots,x_r)\in\mathcal O:x_i=o\}
+                     = |(G_n)_o|/s_{\mathcal O}.
+\]
+It is independent of $i$. The original sampling assigns to
+$\mathcal O$ a weight proportional to this number at $i=0$.
+The independent rotation distributes that weight uniformly over
+the same number of representatives at $i$. This proves the claim.
+
+Extend each path arbitrarily at both ends to a rooted line.
+By local finiteness the space of rooted lines is compact and
+metrisable, with a basis of clopen cylinders. Passing to a
+subsequence, we obtain a probability measure $\mu$ as the weak
+limit of these laws. Equivalently, one can take a diagonal
+subsequence on all finite windows and use the resulting
+consistent finite distributions. The probability that a fixed
+window of radius $k$ meets the added part of the path is at most
+$2k/(r+1)$.
+
+\subsection{Stationarity after recentering}
+We use normalised Haar measure on compact groups. Its image in
+every finite quotient is uniform. The law $\mu$ is invariant under
+$\KK_o$. Indeed, on any fixed window the finite rotation groups
+induced by $(G_n)_o$ eventually coincide with the group induced by
+$\KK_o$, and the probability of meeting an extension tends to zero.
+
+Advance the root by one site, send the new root back to $o$ by
+a fixed element of $\HH$ for each possible neighbour, then apply
+an independent Haar rotation in $\KK_o$. This transition preserves $\mu$.
+To see this on a window of radius $k$, use a transporter in
+$G_n$ agreeing on the required radius $k+1$ for each neighbour,
+which exists by Section~\ref{limits}. Conditional on the original
+orbit and fixed $i<r$, the new rooted representative is uniform
+at $i+1$ by the independent rotation. Averaging over $i$ loses at most
+$1/(r+1)$ from the shift and $O((k+1)/(r+1))$ from boundaries.
+The finite rotation averages coincide with the limiting ones
+on the window. Passing to the limit proves invariance, and the
+same proof works for a step backwards. Consequently expectations
+of Borel quantities invariant under simultaneous $\HH$-transport
+of the configuration can be shifted in either direction. In applying
+this observation to $\mathcal D$ it is essential to transport its
+elements together with the vertices.
+
+\subsection{A positive rate of subdegree growth}
+Write $f(v,w)=\log[K_v:K_v\cap K_w]$ for the analogue in $H$ of
+the function in Section~\ref{finite}. For any two fixed vertices
+the two directed indices are read on finite balls and eventually
+agree with the corresponding indices in the approximating groups.
+In particular $f$ is symmetric. For every integer $\ell\ge1$ we have
+\begin{equation}\label{positive}
+                         \E_\mu f(v_0,v_\ell)\ge \ell/b .
+\end{equation}
+Split a finite critical path into pieces of length $\ell$
+in each of the $\ell$ possible alignments, leaving initial and final
+pieces of length less than $\ell$. The triangle inequality and
+$f(v,w)\le\dist(v,w)\log d$ give
+\[
+ \sum_{j=0}^{r-\ell} f(x_j,x_{j+\ell})
+             \ge \ell f(x_0,x_r)-2\ell^2\log d .
+\]
+Indeed, for $r\ge 2\ell$ each interval of length $\ell$ is counted
+once, and the two end pieces contribute at most $2\ell\log d$ per
+alignment. Dividing by $r+1$ gives a lower bound for the mean of
+$f(v_0,v_\ell)$ in the finite sampling procedure, since the remaining
+root positions $r-\ell+1,\ldots,r$ contribute nonnegative terms.
+By~\eqref{rate} this lower bound tends to $\ell/b$. For fixed $\ell$,
+the value of $f(v_0,v_\ell)$ depends only on the window of radius $\ell$
+and the action on the corresponding ball. The actions eventually
+agree and the window probabilities converge, proving~\eqref{positive}.
+
+\section{Recurrence on the two rays}\label{tails}
+Each $F_t(v)$ is a finite subgroup of the same countable group
+$\mathcal D$. For a rooted line put
+\[
+ T^\pm=\{z\in\mathcal D:\ \text{for some }t\ge0,\quad
+          z\in F_t(v_{\pm k})\text{ for infinitely many }k\ge1\}.
+\]
+The bound $t$ may depend on the element, but must be fixed along
+its sequence of occurrences. For $a\in\mathcal D$, membership
+in $T^+$ is the event
+\[
+       \bigcup_{t\ge0}\ \bigcap_{N\ge1}\ \bigcup_{k\ge N}
+                    \{a\in F_t(v_k)\}.
+\]
+The innermost tests are cylinders, so $T^+$ and similarly $T^-$ are
+Borel maps into $\{0,1\}^{\mathcal D}$. Shifting the origin on a
+given line without moving its vertices does not change either set.
+Transporting a ray by an element of $\HH$ transports its set by the
+same element.
+
+\begin{lemma}\label{recur}
+Almost surely $T^-=T^+$.
+\end{lemma}
+\begin{proof}
+Fix $t$ and positive integers $M,s$. Let $X_j$ count the elements
+of $F_t(v_j)$ which occur in no $F_t(v_i)$ with $i<j$ and in at
+least $M$ of the sets $F_t(v_{j+1}),\ldots,F_t(v_{j+s})$.
+The expectation of $X_j$ is independent of $j$, since the count
+is invariant under simultaneous transport. Elements counted at
+different first occurrences are distinct. Counting the subsequent
+occurrences of the elements first seen at sites $1,\ldots,n$ gives
+\[
+       Mn\,\E_\mu X_0
+       =M\,\E_\mu\sum_{j=1}^n X_j
+       \le(n+s)2^{C(t+1)} .
+\]
+First let $n\to\infty$ and then $s\to\infty$. The expected number
+of first occurrences at site zero with at least $M$ subsequent
+occurrences is at most $2^{C(t+1)}/M$. Letting $M\to\infty$
+and taking all sites, almost surely no element with infinitely many
+future occurrences has a first occurrence. Thus it occurs infinitely
+often in the past. The reverse inclusion follows by counting last
+occurrences using backward stationarity. Now take the countable
+intersection over $t$.
+\end{proof}
+
+\begin{lemma}\label{infinite}
+Almost surely the common set $T$ is infinite.
+\end{lemma}
+\begin{proof}
+We first construct a large set of commutators whose conjugacy
+classes are small at many vertices of the same critical path.
+We then express the existence of a common subset of these elements
+by a condition on a fixed finite window.
+
+\subhead{A conjugacy class estimate.}
+Return to an oriented critical path $x=x_0,\ldots,x_r=u$ in
+a group with finite vertex stabilisers. Choose $z\in V_u$ locally
+nontrivial at $x$. For fixed $j\ge1$ and $2j\le r-2$ the set
+\[
+                     A_j=\{[a,z]:a\in W_j(x)\}
+\]
+has size at least $p^{j/b}$ by~\eqref{moverank}. Indeed $z$ fixes
+$x_1$ and the map $a\mapsto a^{-1}a^z$ on the elementary abelian
+group $W_j(x)$ is the difference operator of $z$.
+At $x_m$ with $1\le m$ and $m+j\le r-1$, we have
+$a\in W_{m+j}(x_m)$, $z\in W_{r-m}(x_m)$. Both groups lie
+in $B_1(x_m)$. For every $c\in A_j$,
+\begin{equation}\label{window}
+        \log |c^{G_{x_m}}|
+        \le \sum_{s=m-1}^{m+j}w_s+
+            \sum_{s=r-m-j-1}^{r-m}w_s=:q_j(m).
+\end{equation}
+Indeed, writing $W_s=W_s(x_m)$, replace $a$ on the left by
+$a_0a$ with $a_0\in W_{m-2}$ and $z$ by $z_0z$ with
+$z_0\in W_{r-m-j-2}$. The first multiplier commutes with the
+entire opposite group by \eqref{cross}, as does the second
+with its opposite. For either lower subscript $-1$ use the trivial group.
+With our convention the product expands to
+\[
+ a^{-1}a_0^{-1}z^{-1}z_0^{-1}a_0a z_0z
+ =a^{-1}z^{-1}z_0^{-1}a z_0z
+ =a^{-1}z^{-1}az .
+\]
+Both upper groups are normalised by $G_{x_m}$. Thus the number
+of conjugates is at most the product of the two indices
+$[W_{m+j}:W_{m-2}]$ and $[W_{r-m}:W_{r-m-j-2}]$.
+This proves~\eqref{window}, including when the upper groups are
+nonabelian. By Lemma~\ref{mass}, putting $H_M=\lceil C(1+M)\rceil$,
+we obtain at every admissible site with $q_j(m)\le M$
+\[
+                       A_j\subseteq F_{H_M}(x_m)
+\]
+for $r>H_M$. The same set $A_j$ works at every such site, and
+the inclusion is preserved by recentering.
+
+\subhead{Passage to the limit.}
+Fix $j$ and put $c_j=2(j+2)C$. Each summand $w_s$ occurs
+in at most $j+2$ windows of each of the two kinds in
+\eqref{window}. Thus the sum of $q_j(m)$ over admissible
+$m$ is at most $c_j(r+1)$ by~\eqref{sum}. Fix $M>0$ and $N\ge1$.
+For any $k=0,\ldots,N$, the probability that $i+k$ is
+inadmissible or has $q_j(i+k)>M$ is at most
+\[
+                        c_j/M+O_{j,N}(1/r).
+\]
+Call such sites bad. By the union bound at the origin and
+Markov's inequality for the number of bad positive sites,
+with probability at least $1-3c_j/M-O_{j,N}(1/r)$ the
+origin and at least half the sites $1,\ldots,N$ are good.
+
+Set $\ell_j=\lceil p^{j/b}\rceil$. Consider the event that there
+exists an $\ell_j$-element subset of $F_{H_M}(o)$ contained in
+$F_{H_M}(v_k)$ for at least half the indices $1\le k\le N$.
+This cylinder event is determined by the subgroups of
+$F_{H_M+N}(o)$ recorded in the finite diagrams for sufficiently
+large $n$. When the origin and at least half the positive sites
+are good, any $\ell_j$-element subset of the transported $A_j$
+witnesses the event. Hence its limiting probability is at least
+$1-3c_j/M$ for every $N$.
+
+The probability of the limsup over $N$ is at least this same
+bound, since for each $n$ the union over $N\ge n$ has that
+lower bound and the unions decrease as $n$ increases. There are only
+finitely many $\ell_j$-subsets of $F_{H_M}(o)$. On the limsup,
+one subset works for unbounded $N$ and therefore occurs at
+infinitely many positive sites. It lies in $T^+$. Sending
+$M$ through positive integers to infinity gives
+$\mu(|T^+|\ge \ell_j)=1$. Intersect over $j$, then use
+Lemma~\ref{recur}.
+\end{proof}
+
+\section{Rotating one ray}\label{rotate}
+View a rooted line as an ordered pair of rays starting at $o$.
+Simultaneous rotation of the two rays preserves $\mu$. Rotating
+the positive ray alone may give a pair with a common first edge,
+so we regard $\mu$ as a measure on the space of all ordered
+pairs of rays from $o$. Write $\mu^\circ$ for the law obtained by
+applying an independent Haar element of $\KK_o$ to the positive
+ray alone. The following absolute continuity result is the link
+between recurrence and local normality.
+
+\begin{lemma}\label{ac}
+Let $a$ be a uniform upper bound for the number of generators
+needed for $V_u$ in the approximating groups.
+For every Borel set $D$ of pairs and each $M>0$,
+\begin{equation}\label{domination}
+          \mu(D)\le 2^{aM}\mu^\circ(D)+C/M .
+\end{equation}
+In particular $\mu\ll\mu^\circ$.
+\end{lemma}
+\begin{proof}
+We may take $a=\lceil C\rceil$ since $|V_u|\le2^C$ by
+Lemma~\ref{mass}. Fix $0<i<r$ in the finite sampling procedure,
+with $x_i$ sent to $o$. Condition on the entire negative segment and the
+$G_{x_i}$-orbit of the positive segment. By Section~\ref{law}
+the conditional law is uniform on the segments in this orbit
+which complete the fixed negative segment to a critical path.
+Call such segments \emph{admissible}. An independent uniform
+rotation of the positive segment alone gives the uniform law on
+the entire orbit and leaves the conditioning data unchanged.
+
+To bound the proportion of admissible segments, put $m=r-i$,
+$x=x_0$ and write $W_s=W_s(x_i)$. For every rotated endpoint
+$u'$ we have
+\[
+       V_{u'}\le W_m\le B_i(x_i),\qquad W_{m-1}\le B_{i+1}(x_i).
+\]
+The action of $W_m$ on $\mathcal T(x)$ therefore factors through
+$W_m/W_{m-1}$. The image of $V_{u'}$ in this quotient determines
+whether its local action at $x$ is nontrivial. If it is nontrivial,
+then $\dist(x,u')=r$, since $V_{u'}$ fixes the radius-$r$ ball
+about $u'$ and $\dist(x,u')\le r$. In particular the
+concatenation is then geodesic, so the segment is admissible.
+
+Let $\mathcal O$ be the full orbit of positive segments under
+$G_{x_i}$, with the negative segment held fixed. Write $u(\eta)$ for
+the endpoint of $\eta\in\mathcal O$. Consider the map
+\begin{equation}\label{fibre}
+ \begin{aligned}
+ \phi:\mathcal O&\longrightarrow
+        \{\text{subgroups of }W_m/W_{m-1}\},\\
+ \eta &\longmapsto V_{u(\eta)}W_{m-1}/W_{m-1}.
+ \end{aligned}
+\end{equation}
+Both $W_m$ and $W_{m-1}$ are normalised by $G_{x_i}$, and
+$V_{u(\eta^g)}=V_{u(\eta)}^g$ for $g\in G_{x_i}$. The map
+$\phi$ in~\eqref{fibre} is therefore equivariant. Since $G_{x_i}$
+is transitive on $\mathcal O$, all fibres have equal size.
+For the fixed negative segment, admissibility is constant on
+each fibre by the criterion at $x$. The whole orbit contains
+inadmissible segments, since $G_{x_i}$ can send $x_{i+1}$
+to $x_{i-1}$.
+
+Each value of $\phi$ is generated by at most $a$ elements. Counting
+ordered lists padded by identities gives at most
+$|W_m/W_{m-1}|^a=2^{aw_m}$ values. This uses no commutativity of
+the quotient. Every segment in the fibre of the original
+positive segment is admissible. Consequently, writing
+$\mathcal S\subseteq\mathcal O$ for the admissible segments,
+\[
+ \frac{|\mathcal S|}{|\mathcal O|}\ge 2^{-aw_m},\qquad
+ \frac{|D'\cap\mathcal S|}{|\mathcal S|}
+     \le 2^{aw_m}\frac{|D'|}{|\mathcal O|}
+       \quad(D'\subseteq\mathcal O).
+\]
+The inequality compares the conditional law of the original
+segment with that of the independently rotated segment.
+
+Let $D$ be a finite union of cylinders on the two rays and
+choose $k$ so that membership in $D$ depends only on the first
+$k$ edges of each ray. Omit the indices $i$ within $k$ of an
+endpoint or satisfying $w_{r-i}>M$. By~\eqref{sum} their total
+probability is at most $2(k+1)/(r+1)+C/M$. For every remaining
+index the preceding conditional estimate applies to $D$ with
+factor at most $2^{aM}$. Write $\mu_n$ for the law of the extended
+path and $\mu_n^\circ$ for its law after independent rotation
+of the positive ray. Averaging over the conditioning data and
+the choice of $i$ gives
+\[
+ \mu_n(D)\le 2^{aM}\mu_n^\circ(D)
+                   +\frac{2(k+1)}{r+1}+\frac{C}{M}.
+\]
+At fixed $k$ the finite rotation groups eventually coincide with
+the image of $\KK_o$, so the rotated cylinder probabilities tend
+to those of $\mu^\circ$. Passage to the limit proves
+\eqref{domination} on the algebra of finite unions of cylinders.
+For fixed $M$ the sets satisfying the inequality
+are closed under increasing unions and decreasing intersections
+by continuity of finite measures. The monotone class theorem
+extends the inequality to all Borel sets. If $\mu^\circ(D)=0$,
+let $M\to\infty$.
+\end{proof}
+
+\begin{cor}\label{open}
+Almost surely the setwise stabiliser of $T$ in $\KK_o$ is open.
+\end{cor}
+\begin{proof}
+For $S\subseteq\mathcal D$ let $O(S)=\{g\in\KK_o:S^g=S\}$.
+It is closed, since $g$ belongs to it exactly when the membership
+of $z$ and of $z^g$ in $S$ agrees for every $z\in\mathcal D$.
+Each individual condition is closed by continuity on a discrete set.
+The event that $O(S)$ is open is Borel in $S$. Indeed it means
+that $O(S)$ contains one of a countable base of open subgroups of
+$\KK_o$. For each of these subgroups it suffices to test a countable
+dense subset, by closedness.
+
+Condition now on a pair of rays before rotation, with sets
+$S^-=T^-$ and $S^+=T^+$. After rotation by $k$ the sets are
+$S^-$ and $(S^+)^k$. If $k_0$ maps $S^+$ to $S^-$, all the
+solutions are precisely $k_0 O(S^-)$. A closed subgroup of positive
+Haar measure has finite index, by disjointness of its cosets,
+and is then open because its complement is a finite union of
+closed cosets. Thus whenever $O(S^-)$ is nonopen the set of
+solutions is empty or has measure zero.
+Integrating over the original pair gives
+\[
+ \mu^\circ\big(T^-=T^+,\ O(T^-)\text{ is not open}\big)=0 .
+\]
+Lemma~\ref{ac} transfers this null event to $\mu$.
+Under $\mu$ we already know $T^-=T^+$ almost surely by
+Lemma~\ref{recur}. This proves the assertion.
+\end{proof}
+
+\section{The pointwise stabiliser of the recurrent set}\label{end}
+Corollary~\ref{open} concerns the setwise stabiliser of $T$.
+To apply Proposition~\ref{thin} we shall find, on a set of lines of
+positive measure, an element fixing $T$ pointwise and moving $v_1$.
+We compare the index of a segment stabiliser with that of the
+subgroup also fixing the elements of $\mathcal D$ occurring along
+the segment.
+
+\subsection{Finite segments and infinite pasts}
+All groups in the next calculation are subgroups of $\HH$.
+For an integer $a\ge1$ put
+\[
+ U_a(v)=\C_{\KK_v}(F_a(v))\cap \rho^{-1}(H_0),\qquad
+ U_0(v)=\KK_v .
+\]
+For $a\ge1$ the centraliser is the pointwise stabiliser of the
+finite set $F_a(v)$ in $\KK_v$. The intersection with
+$\rho^{-1}(H_0)$ ensures that the element constructed below has
+image in $H_0$. These subgroups are compact open, equivariant
+and decreasing in $a$. For integers $\ell\le j$ write
+\[
+        D^a_{[\ell,j]}=\bigcap_{\ell\le k\le j}U_a(v_k),\qquad
+        P_j^a=\bigcap_{k\le j}U_a(v_k),\qquad
+        \beta_a=\E_\mu\log [P_0^a:P_1^a].
+\]
+At width zero only the vertices are fixed. At width $a\ge1$ the
+group $P_j^a$ also fixes each element of $F_a(v_k)$ for $k\le j$.
+
+For fixed $a$, every one-step index is bounded by
+$[U_a(v_j):U_a(v_j)\cap U_a(v_{j+1})]$, a finite constant by
+compactness, openness and arc transitivity. For a finite past
+the index is the number of cosets of the intersection in $U_a(v_j)$
+met by the current subgroup. In a decreasing sequence of compact
+subgroups a closed coset met at every stage meets the intersection.
+Thus these numbers stabilise to the corresponding index for the
+infinite past. This proves measurability and applies also to the
+mixed indices below.
+
+Stationarity gives
+\begin{equation}\label{chain}
+ \E_\mu\log[\KK_o:D^a_{[0,n]}]=n\beta_a+o(n),\qquad
+ \E_\mu\log[P_0^a:P_n^a]=n\beta_a .
+\end{equation}
+Indeed the initial term in the first formula is
+$\log[\KK_o:U_a(o)]$. By recentering at $v_j$, the expected
+increment from $j$ to $j+1$ equals
+\[
+ \E_\mu\log[D^a_{[-j,0]}:D^a_{[-j,1]}].
+\]
+This tends to $\beta_a$ by the preceding compactness argument
+and bounded convergence. Summing proves the first formula. With
+the full past each increment has mean $\beta_a$, proving the
+second. At width zero, fixation of the two endpoints fixes every
+vertex of the segment. Since $\rho(\KK_o)=K_o$, the first index
+then has logarithm $f(v_0,v_n)$. By~\eqref{positive},
+\[
+                              \beta_0\ge1/b.
+\]
+
+\subsection{Comparing widths}
+The group $P_0^a$ may have infinite index in $\KK_o$. We can
+nevertheless compare the orbits of subgroups of $P_0^0$ on $v_1$.
+
+\begin{lemma}\label{agreement}
+For almost every rooted line and every integer $a\ge1$ there is
+an integer $j\ge0$ such that
+\[
+                     v_1^{P_{-j}^a\cap P_0^0}=v_1^{P_0^0}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $a\ge1$ and set $R=P_0^a$. We first show that
+\[
+ n\beta_0-o(n)\le
+ \E_\mu\log [R:R\cap D^0_{[0,n]}]\le n\beta_0 .
+\]
+The upper bound follows from $R\le P_0^0$ and
+$P_0^0\cap D^0_{[0,n]}=P_n^0$. For the lower bound put
+$D=D^a_{[0,n]}$ and $F=D^0_{[0,n]}$. Since $D\le F$,
+the inequality $[R\cap F:R\cap D]\le[F:D]$ gives
+\[
+ 1\le\frac{[\KK_o:F]}{[R:R\cap F]}
+   \le\frac{[\KK_o:D]}{[R:R\cap D]},
+ \qquad R\cap D=P_n^a.
+\]
+By~\eqref{chain} the expectation of the logarithm of the rightmost
+ratio is $o(n)$. The same therefore holds for the middle ratio.
+Applying~\eqref{chain} at width zero gives the required lower bound.
+
+Expanding the restricted index into one-step factors and
+recentering at each $v_j$ gives
+\[
+  \E_\mu\log[R:R\cap D^0_{[0,n]}]=
+  \sum_{j=0}^{n-1}
+         \E_\mu\log[P_{-j}^a\cap P_0^0:P_{-j}^a\cap P_1^0].
+\]
+Indeed before recentering $R\cap D^0_{[0,j]}=R\cap P_j^0$.
+On a fixed rooted line put
+\[
+ k=[P_0^0:P_1^0],\qquad
+ k_j=[P_{-j}^a\cap P_0^0:P_{-j}^a\cap P_1^0]\quad(j\ge0).
+\]
+These are orbit sizes on $v_1$ because $P_1^0$ is the stabiliser
+of $v_1$ in $P_0^0$. As $j$ increases, the conditions on the past
+of width $a$ are imposed at fewer sites. Thus $P_{-j}^a$ increases
+and
+\[
+                           1\le k_j\le k_{j+1}\le k\le d .
+\]
+In particular, if $k_{n-1}<k$, then each of the $n$ losses
+$\log k-\log k_j$ for $0\le j<n$ is at least $\log(d/(d-1))$.
+Taking expectations in the sum of these losses gives
+\[
+ \mu(k_{n-1}<k)
+ \le
+ \frac{n\beta_0-\E_\mu\log[R:R\cap D^0_{[0,n]}]}
+      {n\log(d/(d-1))}=o(1).
+\]
+The events on the left decrease, so almost surely $k_j=k$ for
+some $j$. Since the first orbit is contained in the second, the
+two orbits coincide. Intersecting these sets of full measure over
+the positive integers $a$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Since $\E_\mu\log |v_1^{P_0^0}|=\beta_0>0$, the event
+$|v_1^{P_0^0}|>1$ has positive probability. Fix a line in this
+event satisfying the conclusions of Lemmas~\ref{recur},
+\ref{infinite} and~\ref{agreement} and Corollary~\ref{open}.
+
+Let $S$ be a finite subset of $T$. For each $z\in S$, choose a
+width $t_z$ at which $z$ occurs infinitely often on the negative
+ray. Take $a\ge1$ at least as large as all these widths and only
+then choose $j$ by Lemma~\ref{agreement}. For each $z\in S$ choose
+a site $i_z\le-j$ with $z\in F_a(v_{i_z})$. The sites need not
+coincide. By its definition $P_{-j}^a$ fixes every one of these
+elements. The group $P_{-j}^a\cap P_0^0$ therefore fixes $S$
+pointwise. It has image in $H_0$ and contains an element moving
+$v_1$, since its orbit on $v_1$ is $v_1^{P_0^0}$.
+In the compact group $P_0^0$, moving $v_1$, having image in
+$H_0$ and fixing any specified element of $\mathcal D$ are
+closed conditions. By the finite intersection property there is
+$g\in P_0^0$ such that $\rho(g)\in H_0$, $v_1^g\ne v_1$ and
+$z^g=z$ for every $z\in T$.
+
+Let $O$ be the setwise stabiliser of $T$ in $\KK_o$ and put
+$D=\overline{\gen{g^O}}$. This is a compact locally normal subgroup
+of $\HH$ centralising all of $T$. Indeed $g\in O$,
+$O$ is open, and the pointwise fixator is closed and normal in
+$O$. Its subgroup $D$ is compact since $O\le\KK_o$ is compact.
+The image of $D$ in $H$ is infinite.
+Otherwise $\rho(g)$ has open centraliser since $\rho(O)$ is open
+and its conjugation orbit under $\rho(O)$ is finite.
+Indeed a closed subgroup of finite index is open. But
+$\rho(g)\in H_0$ fixes $o$ and $v_{-1}$ and moves $v_1$,
+contrary to~\eqref{qzarc}. Thus $\rho(D)$ is infinite.
+Proposition~\ref{thin} now implies that $\C_{\mathcal D}(D)$ is
+finite, whereas it contains the infinite set $T$. This contradiction
+proves Theorem~\ref{main}.
+\end{proof}
+
+\section{Two examples concerning the induction}\label{test}
+The following finite examples illustrate the two steps in the
+passage to smaller valency. The first shows why the hypotheses
+of Lemma~\ref{choice} yield a relative condition on the block.
+The second shows that the estimate~\eqref{cost} is sharp for the
+amalgam in Subsection~\ref{maps}.
+
+\subsection{An induced action which is not semiprimitive}
+Take $L_0=L$. We construct a semiprimitive group $L$ for which
+the induced group $(L_{i,Y})^Y$ in Lemma~\ref{choice} has an
+intransitive normal subgroup with nontrivial point stabilisers.
+
+Let $V=V_1\oplus V_2$ with $V_i=\F_7^2$, and write the coordinates
+as $(a,b,c,d)$. Let $K$ be generated by independent scalar
+multiplications by $2$ on the two summands, interchange of the
+summands, and the two sign changes
+\[
+  (-a,b,c,-d),\qquad (a,-b,-c,d).
+\]
+Put $L=V\rtimes K$ in its affine action of degree $2401$.
+The two scalar groups of order three and the two groups of signs
+generate a diagonal subgroup $D$ of order $36$. The interchange
+normalises $D$ and lies outside it, so $|K|=72$. The four
+characters of $D$ on the coordinate lines are distinct. The scalars
+distinguish the two summands and the signs distinguish the two
+coordinates in each. Thus every $D$-invariant subspace is a sum
+of coordinate lines, by the character projections
+$36^{-1}\sum_{g\in D}\chi(g)^{-1}g$ over $\F_7$. Interchanging
+the summands gives just two minimal $K$-invariant subspaces,
+on coordinates $\{a,c\}$ and $\{b,d\}$. Both are faithful
+$K$-modules. In fact, a diagonal element acting trivially on
+either must have both scalar powers and both signs trivial,
+since the scalar groups have odd order. An element interchanging
+the summands cannot act trivially on either subspace. Thus $K$
+acts faithfully on every nonzero $K$-quotient of $V$.
+
+If $N\unlhd L$ contains a nonidentity point fixer, conjugate it
+to get $1\ne k\in N\cap K$. Since $[V,k]\le N\cap V$, the
+quotient $V/(N\cap V)$ must vanish. Hence $N$ is transitive
+and $L$ is semiprimitive. Since $\C_L(V)=V$, every minimal
+normal subgroup of $L$ meets $V$ nontrivially and hence lies
+in $V$. The two minimal $K$-submodules above have order $49$,
+so neither is transitive.
+
+For $i=1,2$ take $R_i=V_i\rtimes C_3$, using the scalar on $V_i$.
+The two subgroups commute, are interchanged by the summand
+interchange and have transitive product, while each is intransitive.
+The group $L$ permutes the pair by conjugation. In the notation
+of Lemma~\ref{choice}, take $i=1$ and $y=0$. Since $Q_1=R_2$,
+transitivity of $UQ_1$ forces $U$ to be transitive on $V_1$.
+Moreover $U$ contains $(R_1)_0$, whence $|U|=49\cdot3=|R_1|$.
+Thus $U=R_1$ and $Y=V_1$. The stabiliser of
+the first mark excludes the summand interchange. Preserving $Y$
+then requires the translation component to lie in $V_1$. Both
+signs restrict independently to $Y$, and only the first scalar
+acts nontrivially there. Hence the full and distinguished images are
+\[
+              M=V_1\rtimes(C_3\times C_2^2),\qquad
+              U^Y=V_1\rtimes C_3 .
+\]
+In $M$ the translations in the first coordinate and the sign
+change in that coordinate generate a normal subgroup of order $14$
+with orbits of length seven. Indeed it is normalised by the
+diagonal maps, and commutators of translations with this sign
+change are first-coordinate translations. Hence $M$ is not
+semiprimitive. On the other hand, every normal subgroup of $M$
+contained in $U^Y$ and containing a nonidentity point fixer
+contains $V_1$. To see this, conjugate the fixed point to the
+origin and take commutators with the resulting nontrivial scalar.
+This verifies~\eqref{rel} for $(M,U^Y)$.
+
+\subsection{An edge quotient and a vertex quotient}
+Let $F=C_2^2$ be the group of signs on $Y$, and retain $M$
+and $U^Y$ from the preceding example. Consider the amalgam with
+vertex and setwise edge groups
+\[
+  E_x=M\times F,\qquad
+  E_e=(C_3\times F\times F)\rtimes\gen{\tau},
+\]
+with $\tau$ an involution swapping the copies of $F$ and
+fixing $C_3$. The common subgroup $E_{xy}=C_3\times F\times F$
+is embedded in the vertex group as the stabiliser of the
+origin, where the second $F$ is the kernel on the star.
+Take $C(x)=U^Y\times1$. Its intersection with $E_{xy}$
+is $C_3$, fixed under reversal. The two local quotient maps on
+$E_{xy}$ are the projections to the two sign factors. Hence
+$B=C_3$ and $\theta_x$ is the projection onto the product of the
+two sign factors, viewed inside $D=E_e/B$. We obtain
+\[
+           \ker\theta_x=C(x),\qquad |D|=32=2[M:U^Y]^2 .
+\]
+Thus equality holds in~\eqref{cost}.
+
+The subgroup $B$ is generated by the scalar $s\colon z\mapsto 2z$
+on $\F_7^2$, with trivial second sign factor. For a translation
+$t_v\colon z\mapsto z+v$ we have
+\[
+                 z^{t_v^{-1}s t_v}=2z-v .
+\]
+The conjugate subgroup has unique fixed point $v$, giving at
+least $49$ conjugates. The diagonal maps and the additional
+direct factor form a subgroup of index $49$ normalising $B$.
+Thus $B$ has exactly $49$ conjugates in $E_x$. In particular
+$B$ is not normal in $E_x$. The kernel of the vertex map has
+order $147$, while that of the edge map has order $3$.
+
+\section*{Use of generative artificial intelligence}
+The author made extensive use of OpenAI's ChatGPT in developing
+the mathematical arguments, drafting and revising the manuscript,
+and writing and running computational checks of the finite examples.
+The examples are proved directly in the text.
+
+\section*{Formal verification}
+Theorem~\ref{psvthm}, Corollary~\ref{wp} and Theorem~\ref{main} have been formalised
+in Lean~4.37.1 with the assistance of OpenAI's ChatGPT. The Lean files
+accompany the arXiv version of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{crw1}
+P.-E. Caprace, C.~D. Reid and G.~A. Willis,
+\href{https://doi.org/10.1017/fms.2017.9}{\emph{Locally normal
+subgroups of totally disconnected groups. Part I. General theory}},
+Forum Math. Sigma \textbf{5} (2017), e11, 76~pp.
+
+\bibitem{crw}
+P.-E. Caprace, C.~D. Reid and G.~A. Willis,
+\href{https://doi.org/10.1017/fms.2017.8}{\emph{Locally normal
+subgroups of totally disconnected groups. Part II. Compactly
+generated simple groups}}, Forum Math. Sigma \textbf{5} (2017),
+e12, 89~pp.
+
+\bibitem{gm}
+M.~Giudici and L.~Morgan,
+\href{https://doi.org/10.1112/blms/bdu076}{\emph{A class of
+semiprimitive groups that are graph-restrictive}},
+Bull. Lond. Math. Soc. \textbf{46} (2014), 1226--1236.
+
+\bibitem{psv}
+P.~Poto\v{c}nik, P.~Spiga and G.~Verret,
+\href{https://doi.org/10.1016/j.jctb.2011.11.006}{\emph{On
+graph-restrictive permutation groups}},
+J. Combin. Theory Ser.~B \textbf{102} (2012), 820--831.
+
+\bibitem{pra}
+C.~E. Praeger, \emph{Finite quasiprimitive group actions on graphs
+and designs}, in \emph{Groups -- Korea '98} (Pusan, 1998),
+de Gruyter, Berlin, 2000, 319--331.
+
+\bibitem{serre}
+J.-P. Serre, \emph{Trees}, translated from the French by J.~Stillwell,
+Springer-Verlag, Berlin, 1980.
+
+\bibitem{tw}
+P.~Spiga,
+\href{https://doi.org/10.1515/jgt.2011.097}{\emph{Two local conditions
+on the vertex stabiliser of arc-transitive graphs and their effect
+on the Sylow subgroups}}, J. Group Theory \textbf{15} (2012), 23--35.
+
+\bibitem{affine}
+P.~Spiga,
+\href{https://doi.org/10.1112/blms/bdv071}{\emph{An application of
+the Local $C(G,T)$ Theorem to a conjecture of Weiss}},
+Bull. Lond. Math. Soc. \textbf{48} (2016), 12--18.
+
+\bibitem{survey}
+P.~Spiga,
+\href{https://doi.org/10.1007/s40574-024-00453-4}{\emph{An overview
+on vertex stabilizers in vertex-transitive graphs}},
+Boll. Unione Mat. Ital. \textbf{18} (2025), 327--346.
+
+\bibitem{tutte1}
+W.~T. Tutte,
+\href{https://doi.org/10.1017/S0305004100023720}{\emph{A family of
+cubical graphs}}, Proc. Cambridge Philos. Soc. \textbf{43} (1947),
+459--474.
+
+\bibitem{tutte2}
+W.~T. Tutte,
+\href{https://doi.org/10.4153/CJM-1959-057-2}{\emph{On the symmetry
+of cubic graphs}}, Canad. J. Math. \textbf{11} (1959), 621--624.
+
+\bibitem{verret}
+G.~Verret,
+\href{https://doi.org/10.1017/S0004972709000550}{\emph{On the order of
+arc-stabilizers in arc-transitive graphs}},
+Bull. Aust. Math. Soc. \textbf{80} (2009), 498--505.
+
+\bibitem{weiss}
+R.~Weiss, \emph{$s$-transitive graphs}, in \emph{Algebraic Methods in
+Graph Theory}, Vol.~II (Szeged, 1978), Colloq. Math. Soc. J\'anos
+Bolyai \textbf{25}, North-Holland, Amsterdam, 1981, 827--847.
+
+\end{thebibliography}
+\end{document}

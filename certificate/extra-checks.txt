@@ -1,0 +1,7 @@
+$ con-ron --verified --jobs=3 ../PSV.ndjson
+con-ron: accepted 45281 declarations (--verified)
+$ con-leche --verified --jobs=3 ../PSV.ndjson
+con-leche: stats: phases: parse 2.1s (index 0.0s), check 12.9s
+con-leche: stats: check pool: 12.903s wall, 3 workers, 45281 records, busy 38.580s (99.6%); tail 0.026s after the last start, 3 busy then, 0.014s worker-time in it (17.5%)
+con-leche: stats: peak RSS 0.41 GiB
+con-leche: accepted 45281 declarations (--verified)

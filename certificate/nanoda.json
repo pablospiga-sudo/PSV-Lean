@@ -1,0 +1,27 @@
+{
+  "use_stdin": true,
+  "num_threads": 3,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "PSV.conjecture",
+    "PSV.Paper.weiss_praeger",
+    "PSV.Paper.relative",
+    "PSV.relative_bound",
+    "PSV.sufficiency",
+    "PSV.necessity"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 95
+  },
+  "print_success_message": true
+}
