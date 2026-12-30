@@ -1,0 +1,2 @@
+'StatementCheck.explicit_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.explicit_semiprimitive' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+Goldschmidt–Sims Lean release v1
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib v4.37.1
+
+The extracted project sources and all files used for the fresh build agree byte for byte with the release.
+All 176 original PSV modules, including the root, agree with the baseline.
+All 153 GS modules, including the root, were built from source.
+The two project libraries contain no sorry, admit, native_decide or project axiom declarations.
+The source audit is supplementary to the transitive axiom audit in audit/All.lean.
+
+lake build PSV GS
+Exit status 0. See build.txt for the 329 project modules and the final Lake status.
+All five Lean inspection files passed with -DwarningAsError=true.
+audit/GS.lean reports 35 selected transitive axiom sets.
+audit/Statement.lean gives two equivalent interfaces to the bounds in terms of vertex fixers.
+audit/All.lean checked the declarations in both project libraries.
+GS  153 modules, 2991 declarations, 2098 theorem declarations. Axioms [propext, Classical.choice, Quot.sound]
+PSV  176 modules, 3380 declarations, 2305 theorem declarations. Axioms [propext, Classical.choice, Quot.sound]
+
+lake env leanchecker --fresh GS
+Exit status 0. Lean replayed GS and its imports in an empty kernel environment.
+This is a second pass with the Lean kernel.

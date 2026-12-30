@@ -1,0 +1,110 @@
+def PSV.Preserves.{u, v} : {V : Type u} → SimpleGraph V → (G : Type v) → [inst : Group G] → [MulAction G V] → Prop :=
+fun {V} Γ G [Group G] [MulAction G V] => ∀ (g : G) (x y : V), Γ.Adj x y ↔ Γ.Adj (g • x) (g • y)
+def PSV.starHom.{u, v} : {V : Type u} →
+  {G : Type v} →
+    [inst : Group G] →
+      [inst_1 : MulAction G V] →
+        {Γ : SimpleGraph V} →
+          {d : ℕ} →
+            PSV.Preserves Γ G →
+              (x : V) → ↑(Γ.neighborSet x) ≃ Fin d → ↥(MulAction.stabilizer G x) →* Equiv.Perm (Fin d) :=
+fun {V} {G} [Group G] [MulAction G V] {Γ} {d} p x e =>
+  e.permCongrHom.toMonoidHom.comp (MulAction.toPermHom ↥(MulAction.stabilizer G x) ↑(Γ.neighborSet x))
+def PSV.Locally.{u, v} : {V : Type u} →
+  {G : Type v} →
+    [inst : Group G] →
+      [inst_1 : MulAction G V] →
+        {Γ : SimpleGraph V} → {d : ℕ} → PSV.Preserves Γ G → Subgroup (Equiv.Perm (Fin d)) → Prop :=
+fun {V} {G} [Group G] [MulAction G V] {Γ} {d} p L => ∀ (x : V), ∃ e, (PSV.starHom p x e).range = L
+def PSV.GraphRestrictive.{u, v} : {d : ℕ} → Subgroup (Equiv.Perm (Fin d)) → Prop :=
+fun {d} L =>
+  ∃ c,
+    ∀ (V : Type u) (G : Type v) [Finite V] [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V]
+      [MulAction.IsPretransitive G V] (Γ : SimpleGraph V),
+      Γ.Connected →
+        ∀ (p : PSV.Preserves Γ G),
+          PSV.Locally p L → ∀ (x y : V), Γ.Adj x y → Nat.card ↥(MulAction.stabilizer G x ⊓ MulAction.stabilizer G y) ≤ c
+def PSV.Normalizes.{u} : {G : Type u} → [inst : Group G] → Subgroup G → Subgroup G → Prop :=
+fun {G} [Group G] L D => ∀ g ∈ L, ∀ b ∈ D, g * b * g⁻¹ ∈ D
+def PSV.Transitive.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P => ∀ (x y : Ω), ∃ g ∈ P, g x = y
+def PSV.Semiregular.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P => ∀ g ∈ P, ∀ (x : Ω), g x = x → g = 1
+def PSV.Semiprimitive.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P => PSV.Transitive P ∧ ∀ D ≤ P, PSV.Normalizes P D → PSV.Transitive D ∨ PSV.Semiregular D
+def PSV.Relative.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P P₀ =>
+  P₀ ≤ P ∧ PSV.Normalizes P P₀ ∧ PSV.Transitive P₀ ∧ ∀ D ≤ P₀, PSV.Normalizes P D → PSV.Transitive D ∨ PSV.Semiregular D
+def PSV.Conjecture.{u, v} : Prop :=
+∀ (d : ℕ),
+  0 < d → ∀ (L : Subgroup (Equiv.Perm (Fin d))), PSV.Transitive L → (PSV.GraphRestrictive L ↔ PSV.Semiprimitive L)
+PSV.conjecture.{u, v} : PSV.Conjecture
+PSV.sufficiency.{u, v} : PSV.Sufficiency
+PSV.necessity.{u, v} : PSV.Necessity
+def PSV.Converse.Witness.{u, v} : {d : ℕ} → Subgroup (Equiv.Perm (Fin d)) → ℕ → Prop :=
+fun {d} L n =>
+  ∃ V G,
+    ∃ (_ : Finite V) (_ : Finite G),
+      ∃ x x_1,
+        ∃ (_ : FaithfulSMul G V) (_ : MulAction.IsPretransitive G V),
+          ∃ Γ,
+            ∃ (_ : Γ.Connected) (p : PSV.Preserves Γ G) (_ : PSV.Locally p L),
+              (∀ (x_6 y z t : V), Γ.Adj x_6 y → Γ.Adj z t → ∃ a, a • x_6 = z ∧ a • y = t) ∧
+                ∃ x_6 y, Γ.Adj x_6 y ∧ Nat.card ↥(MulAction.stabilizer G x_6 ⊓ MulAction.stabilizer G y) = n
+PSV.section_twelve.{u, v} {d : ℕ} {L : Subgroup (Equiv.Perm (Fin d))} (t : PSV.Transitive L) (s : ¬PSV.Semiprimitive L)
+  (c : ℕ) : ∃ n, c < n ∧ PSV.Converse.Witness L n
+PSV.Paper.weiss_praeger.{u, v} :
+  ∃ f,
+    ∀ (d : ℕ),
+      0 < d →
+        ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V]
+          [MulAction.IsPretransitive G V] (Γ : SimpleGraph V),
+          Γ.Connected →
+            ∀ (p : PSV.Preserves Γ G) (x : V),
+              Finite ↥(MulAction.stabilizer G x) →
+                ∀ (e : ↑(Γ.neighborSet x) ≃ Fin d),
+                  MulAction.IsQuasiPreprimitive (↥(PSV.starHom p x e).range) (Fin d) ∨
+                      MulAction.IsPreprimitive (↥(PSV.starHom p x e).range) (Fin d) →
+                    Nat.card ↥(MulAction.stabilizer G x) ≤ f d
+PSV.Paper.relative.{u, v} (d h : ℕ) (hd : 0 < d) (hh : 0 < h) :
+  ∃ b,
+    0 < b ∧
+      ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V]
+        [MulAction.IsPretransitive G V] (Γ : SimpleGraph V),
+        Γ.Connected →
+          (∀ (y : V), Finite ↥(MulAction.stabilizer G y)) →
+            ∀ (p : PSV.Preserves Γ G) (A : Subgroup G),
+              A.Normal →
+                A.FiniteIndex →
+                  A.index ≤ h →
+                    ∀ (x : V) (e : ↑(Γ.neighborSet x) ≃ Fin d),
+                      PSV.Relative (PSV.starHom p x e).range
+                          (Subgroup.map (PSV.starHom p x e) (A.subgroupOf (MulAction.stabilizer G x))) →
+                        Nat.card ↥(MulAction.stabilizer G x) ≤ b
+def PSV.LocalPair.{u, v} : {V : Type u} →
+  {G : Type v} →
+    [inst : Group G] → [inst_1 : MulAction G V] → {Γ : SimpleGraph V} → PSV.Preserves Γ G → Subgroup G → ℕ → Prop :=
+fun {V} {G} [Group G] [MulAction G V] {Γ} p A d =>
+  ∀ (x : V),
+    ∃ e,
+      PSV.Relative (PSV.starHom p x e).range
+        (Subgroup.map (PSV.starHom p x e) (A.subgroupOf (MulAction.stabilizer G x)))
+def PSV.RelativeBound.{u, v} : Prop :=
+∀ (d h : ℕ),
+  0 < d →
+    0 < h →
+      ∃ b,
+        ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V]
+          [MulAction.IsPretransitive G V] (Γ : SimpleGraph V),
+          Γ.Connected →
+            (∀ (x : V), Finite ↥(MulAction.stabilizer G x)) →
+              ∀ (p : PSV.Preserves Γ G) (A : Subgroup G),
+                A.Normal →
+                  A.FiniteIndex →
+                    A.index ≤ h → PSV.LocalPair p A d → ∀ (x : V), Nat.card ↥(MulAction.stabilizer G x) ≤ b
+PSV.relative_bound.{u, v} : PSV.RelativeBound
+'PSV.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSV.Paper.weiss_praeger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSV.Paper.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSV.relative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSV.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]

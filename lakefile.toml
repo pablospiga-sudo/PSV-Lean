@@ -1,6 +1,6 @@
 name = "PSVLean"
 version = "1.0.0"
-defaultTargets = ["PSV"]
+defaultTargets = ["PSV","GS"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "PSV"
+
+[[lean_lib]]
+name = "GS"

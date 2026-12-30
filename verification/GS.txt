@@ -1,0 +1,246 @@
+def PSV.Preserves.{u, v} : {V : Type u} → SimpleGraph V → (G : Type v) → [inst : Group G] → [MulAction G V] → Prop :=
+fun {V} Γ G [Group G] [MulAction G V] => ∀ (g : G) (x y : V), Γ.Adj x y ↔ Γ.Adj (g • x) (g • y)
+def PSV.starHom.{u, v} : {V : Type u} →
+  {G : Type v} →
+    [inst : Group G] →
+      [inst_1 : MulAction G V] →
+        {Γ : SimpleGraph V} →
+          {d : ℕ} →
+            PSV.Preserves Γ G →
+              (x : V) → ↑(Γ.neighborSet x) ≃ Fin d → ↥(MulAction.stabilizer G x) →* Equiv.Perm (Fin d) :=
+fun {V} {G} [Group G] [MulAction G V] {Γ} {d} p x e =>
+  e.permCongrHom.toMonoidHom.comp (MulAction.toPermHom ↥(MulAction.stabilizer G x) ↑(Γ.neighborSet x))
+def PSV.Normalizes.{u} : {G : Type u} → [inst : Group G] → Subgroup G → Subgroup G → Prop :=
+fun {G} [Group G] L D => ∀ g ∈ L, ∀ b ∈ D, g * b * g⁻¹ ∈ D
+def PSV.Transitive.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P => ∀ (x y : Ω), ∃ g ∈ P, g x = y
+def PSV.Semiregular.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P => ∀ g ∈ P, ∀ (x : Ω), g x = x → g = 1
+def PSV.Semiprimitive.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P => PSV.Transitive P ∧ ∀ D ≤ P, PSV.Normalizes P D → PSV.Transitive D ∨ PSV.Semiregular D
+def PSV.Relative.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} P P₀ =>
+  P₀ ≤ P ∧ PSV.Normalizes P P₀ ∧ PSV.Transitive P₀ ∧ ∀ D ≤ P₀, PSV.Normalizes P D → PSV.Transitive D ∨ PSV.Semiregular D
+def GS.Weak.{u} : {Ω : Type u} → Subgroup (Equiv.Perm Ω) → Subgroup (Equiv.Perm Ω) → Prop :=
+fun {Ω} L D =>
+  D ≤ L ∧ PSV.Normalizes L D ∧ PSV.Transitive L ∧ ∀ N ≤ D, PSV.Normalizes L N → PSV.Transitive N ∨ PSV.Semiregular N
+def GS.At.{u, v} : {V : Type u} →
+  {G : Type v} →
+    [inst : Group G] → [inst_1 : MulAction G V] → {Γ : SimpleGraph V} → PSV.Preserves Γ G → Subgroup G → V → ℕ → Prop :=
+fun {V} {G} [Group G] [MulAction G V] {Γ} p A x d =>
+  ∃ e, GS.Weak (PSV.starHom p x e).range (Subgroup.map (PSV.starHom p x e) (A.subgroupOf (MulAction.stabilizer G x)))
+@[reducible] def GS.edge.{u, v} : {V : Type u} →
+  (G : Type v) → [inst : Group G] → [MulAction G V] → V → V → Subgroup G :=
+fun {V} G [Group G] [MulAction G V] x y => MulAction.stabilizer G x ⊓ MulAction.stabilizer G y
+def GS.Estimates.{u, v} : {V : Type u} → (G : Type v) → [inst : Group G] → [MulAction G V] → V → V → ℕ → ℕ → ℕ → Prop :=
+fun {V} G [Group G] [MulAction G V] x y a b c =>
+  Nat.card ↥(GS.edge G x y) ≤ c ∧
+    Nat.card ↥(MulAction.stabilizer G x) ≤ a * c ∧
+      Nat.card ↥(MulAction.stabilizer G y) ≤ b * c ∧ Nat.card ↥(MulAction.stabilizer G {x, y}) ≤ 2 * c
+def PSV.Locally.{u, v} : {V : Type u} →
+  {G : Type v} →
+    [inst : Group G] →
+      [inst_1 : MulAction G V] →
+        {Γ : SimpleGraph V} → {d : ℕ} → PSV.Preserves Γ G → Subgroup (Equiv.Perm (Fin d)) → Prop :=
+fun {V} {G} [Group G] [MulAction G V] {Γ} {d} p L => ∀ (x : V), ∃ e, (PSV.starHom p x e).range = L
+def PSV.GraphRestrictive.{u, v} : {d : ℕ} → Subgroup (Equiv.Perm (Fin d)) → Prop :=
+fun {d} L =>
+  ∃ c,
+    ∀ (V : Type u) (G : Type v) [Finite V] [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V]
+      [MulAction.IsPretransitive G V] (Γ : SimpleGraph V),
+      Γ.Connected →
+        ∀ (p : PSV.Preserves Γ G),
+          PSV.Locally p L → ∀ (x y : V), Γ.Adj x y → Nat.card ↥(MulAction.stabilizer G x ⊓ MulAction.stabilizer G y) ≤ c
+def PSV.Conjecture.{u, v} : Prop :=
+∀ (d : ℕ),
+  0 < d → ∀ (L : Subgroup (Equiv.Perm (Fin d))), PSV.Transitive L → (PSV.GraphRestrictive L ↔ PSV.Semiprimitive L)
+def GS.SemiprimitiveBound.{u, v} : Prop :=
+∀ (a b : ℕ),
+  0 < a →
+    0 < b →
+      ∃ c,
+        0 < c ∧
+          ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V] (Γ : SimpleGraph V),
+            Γ.Connected →
+              (∀ (z : V), Finite ↥(MulAction.stabilizer G z)) →
+                ∀ (p : PSV.Preserves Γ G) (x y : V),
+                  Γ.Adj x y →
+                    ∀ (i : ↑(Γ.neighborSet x) ≃ Fin a) (j : ↑(Γ.neighborSet y) ≃ Fin b),
+                      PSV.Semiprimitive (PSV.starHom p x i).range →
+                        PSV.Semiprimitive (PSV.starHom p y j).range → GS.Estimates G x y a b c
+def GS.GoldschmidtSims.{u, v} : Prop :=
+∀ (a b : ℕ),
+  0 < a →
+    0 < b →
+      ∃ c,
+        0 < c ∧
+          ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V] (Γ : SimpleGraph V),
+            Γ.Connected →
+              (∀ (z : V), Finite ↥(MulAction.stabilizer G z)) →
+                ∀ (p : PSV.Preserves Γ G) (x y : V),
+                  Γ.Adj x y →
+                    ∀ (i : ↑(Γ.neighborSet x) ≃ Fin a) (j : ↑(Γ.neighborSet y) ≃ Fin b),
+                      MulAction.IsPreprimitive (↥(PSV.starHom p x i).range) (Fin a) →
+                        MulAction.IsPreprimitive (↥(PSV.starHom p y j).range) (Fin b) → GS.Estimates G x y a b c
+def GS.Amalgam.HasLocal : {a : ℕ} →
+  {G : Type} →
+    [inst : Group G] →
+      {V : Type} →
+        [inst_1 : MulAction G V] → {Γ : SimpleGraph V} → PSV.Preserves Γ G → V → Subgroup (Equiv.Perm (Fin a)) → Prop :=
+fun {a} {G} [Group G] {V} [MulAction G V] {Γ} p x L => ∃ i, (PSV.starHom p x i).range = L
+def GS.Amalgam.HasPair : {a b : ℕ} →
+  {G : Type} →
+    [inst : Group G] →
+      {V : Type} →
+        [inst_1 : MulAction G V] →
+          {Γ : SimpleGraph V} →
+            PSV.Preserves Γ G → Subgroup (Equiv.Perm (Fin a)) → Subgroup (Equiv.Perm (Fin b)) → Prop :=
+fun {a b} {G} [Group G] {V} [MulAction G V] {Γ} p L M =>
+  ∀ (x y : V),
+    Γ.Adj x y →
+      GS.Amalgam.HasLocal p x L ∧ GS.Amalgam.HasLocal p y M ∨ GS.Amalgam.HasLocal p y L ∧ GS.Amalgam.HasLocal p x M
+def GS.Amalgam.LocallyRestrictive : {a b : ℕ} → Subgroup (Equiv.Perm (Fin a)) → Subgroup (Equiv.Perm (Fin b)) → Prop :=
+fun {a b} L M =>
+  ∃ c,
+    ∀ (V G : Type) [Finite V] [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V] (Γ : SimpleGraph V),
+      Γ.Connected →
+        ∀ (p : PSV.Preserves Γ G), GS.Amalgam.HasPair p L M → ∀ (x y : V), Γ.Adj x y → Nat.card ↥(GS.edge G x y) ≤ c
+def GS.Amalgam.NoCommon : {X Y : Type} →
+  [inst : Group X] → [inst_1 : Group Y] → {B : Subgroup X} → {C : Subgroup Y} → ↥B ≃* ↥C → Prop :=
+fun {X Y} [Group X] [Group Y] {B} {C} φ =>
+  ∀ (R : Subgroup X) (T : Subgroup Y), R.Normal → T.Normal → R ≤ B → T ≤ C → (∀ (z : ↥B), ↑z ∈ R ↔ ↑(φ z) ∈ T) → R = ⊥
+def GS.Amalgam.labels : {a : ℕ} →
+  {X : Type} → [inst : Group X] → {B : Subgroup X} → Quotient (QuotientGroup.rightRel B) ≃ Fin a → X ⧸ B ≃ Fin a :=
+fun {a} {X} [Group X] {B} i => (QuotientGroup.quotientRightRelEquivQuotientLeftRel B).symm.trans i
+def GS.Amalgam.cosetAction : {a : ℕ} →
+  {X : Type} →
+    [inst : Group X] → {B : Subgroup X} → Quotient (QuotientGroup.rightRel B) ≃ Fin a → X →* Equiv.Perm (Fin a) :=
+fun {a} {X} [Group X] {B} i => (GS.Amalgam.labels i).permCongrHom.toMonoidHom.comp (MulAction.toPermHom X (X ⧸ B))
+def GS.TreeBound.{v} : Prop :=
+∀ (d : GS.Degrees), (∀ (i : Bool), 0 < d i) → ∀ (h : ℕ), 0 < h → GS.BoundAt d h
+def GS.BoundAt.{v} : GS.Degrees → ℕ → Prop :=
+fun d h =>
+  ∃ b,
+    ∀ (G : Type v) [inst : Group G] [inst_1 : MulAction G (GS.Node d)] [FaithfulSMul G (GS.Node d)] (A : Subgroup G),
+      A.Normal →
+        A.FiniteIndex →
+          A.index ≤ h → GS.TreeData d A → ∀ (x y : GS.Node d), (GS.tree d).Adj x y → Nat.card ↥(GS.edge G x y) ≤ b
+structure GS.TreeData.{v} (d : GS.Degrees) {G : Type v} [Group G] [MulAction G (GS.Node d)] (A : Subgroup G) : Prop
+number of parameters: 5
+fields:
+  GS.TreeData.act : PSV.Preserves (GS.tree d) G
+  GS.TreeData.keep : ∀ (g : G) (x : GS.Node d), GS.colour (g • x) = GS.colour x
+  GS.TreeData.pair : ∀ (x : GS.Node d), GS.At ⋯ A x (d (GS.colour x))
+  GS.TreeData.fin : ∀ (x : GS.Node d), Finite ↥(MulAction.stabilizer G x)
+constructor:
+  GS.TreeData.mk.{v} {d : GS.Degrees} {G : Type v} [Group G] [MulAction G (GS.Node d)] {A : Subgroup G}
+    (act : PSV.Preserves (GS.tree d) G) (keep : ∀ (g : G) (x : GS.Node d), GS.colour (g • x) = GS.colour x)
+    (pair : ∀ (x : GS.Node d), GS.At act A x (d (GS.colour x)))
+    (fin : ∀ (x : GS.Node d), Finite ↥(MulAction.stabilizer G x)) : GS.TreeData d A
+def GS.GraphAt.{u, v} : GS.Degrees → ℕ → Prop :=
+fun d h =>
+  ∃ b,
+    ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V] (Γ : SimpleGraph V),
+      Γ.Connected →
+        (∀ (z : V), Finite ↥(MulAction.stabilizer G z)) →
+          ∀ (p : PSV.Preserves Γ G) (A : Subgroup G),
+            A.Normal →
+              A.FiniteIndex →
+                A.index ≤ h →
+                  ∀ (x y : V), Γ.Adj x y → GS.At p A x (d false) → GS.At p A y (d true) → Nat.card ↥(GS.edge G x y) ≤ b
+GS.psv.{u, v} : PSV.Conjecture
+GS.weiss_praeger.{u, v} :
+  ∃ f,
+    ∀ (d : ℕ),
+      0 < d →
+        ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V]
+          [MulAction.IsPretransitive G V] (Γ : SimpleGraph V),
+          Γ.Connected →
+            ∀ (p : PSV.Preserves Γ G) (x : V),
+              Finite ↥(MulAction.stabilizer G x) →
+                ∀ (e : ↑(Γ.neighborSet x) ≃ Fin d),
+                  MulAction.IsQuasiPreprimitive (↥(PSV.starHom p x e).range) (Fin d) ∨
+                      MulAction.IsPreprimitive (↥(PSV.starHom p x e).range) (Fin d) →
+                    Nat.card ↥(MulAction.stabilizer G x) ≤ f d
+GS.vertex_relative.{u, v} (d h : ℕ) (hd : 0 < d) (hh : 0 < h) :
+  ∃ b,
+    0 < b ∧
+      ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V]
+        [MulAction.IsPretransitive G V] (Γ : SimpleGraph V),
+        Γ.Connected →
+          (∀ (y : V), Finite ↥(MulAction.stabilizer G y)) →
+            ∀ (p : PSV.Preserves Γ G) (A : Subgroup G),
+              A.Normal →
+                A.FiniteIndex →
+                  A.index ≤ h →
+                    ∀ (x : V) (e : ↑(Γ.neighborSet x) ≃ Fin d),
+                      PSV.Relative (PSV.starHom p x e).range
+                          (Subgroup.map (PSV.starHom p x e) (A.subgroupOf (MulAction.stabilizer G x))) →
+                        Nat.card ↥(MulAction.stabilizer G x) ≤ b
+GS.semiprimitive.{u, v} : GS.SemiprimitiveBound
+GS.goldschmidtSims.{u, v} : GS.GoldschmidtSims
+GS.Amalgam.locally_restrictive_iff {a b : ℕ} {L : Subgroup (Equiv.Perm (Fin a))} {M : Subgroup (Equiv.Perm (Fin b))}
+  (ha : 2 ≤ a) (hb : 2 ≤ b) (s : PSV.Transitive L) (t : PSV.Transitive M) :
+  GS.Amalgam.LocallyRestrictive L M ↔ PSV.Semiprimitive L ∧ PSV.Semiprimitive M
+GS.Amalgam.faithful_amalgams (a b : ℕ) (ha : 0 < a) (hb : 0 < b) :
+  ∃ c,
+    0 < c ∧
+      ∀ {X Y : Type} [inst : Group X] [inst_1 : Group Y] [Finite X] [Finite Y] {B : Subgroup X} {C : Subgroup Y}
+        (φ : ↥B ≃* ↥C),
+        GS.Amalgam.NoCommon φ →
+          ∀ (i : Quotient (QuotientGroup.rightRel B) ≃ Fin a) (j : Quotient (QuotientGroup.rightRel C) ≃ Fin b),
+            PSV.Semiprimitive (GS.Amalgam.cosetAction i).range →
+              PSV.Semiprimitive (GS.Amalgam.cosetAction j).range → Nat.card ↥B ≤ c
+GS.two_type.{u, v} (a b h : ℕ) (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) :
+  ∃ c,
+    0 < c ∧
+      ∀ (V : Type u) (G : Type v) [inst : Group G] [inst_1 : MulAction G V] [FaithfulSMul G V] (Γ : SimpleGraph V),
+        Γ.Connected →
+          (∀ (z : V), Finite ↥(MulAction.stabilizer G z)) →
+            ∀ (p : PSV.Preserves Γ G) (A : Subgroup G),
+              A.Normal →
+                A.FiniteIndex →
+                  A.index ≤ h →
+                    ∀ (x y : V),
+                      Γ.Adj x y →
+                        ∀ (i : ↑(Γ.neighborSet x) ≃ Fin a) (j : ↑(Γ.neighborSet y) ≃ Fin b),
+                          GS.Weak (PSV.starHom p x i).range
+                              (Subgroup.map (PSV.starHom p x i) (A.subgroupOf (MulAction.stabilizer G x))) →
+                            GS.Weak (PSV.starHom p y j).range
+                                (Subgroup.map (PSV.starHom p y j) (A.subgroupOf (MulAction.stabilizer G y))) →
+                              Nat.card ↥(GS.edge G x y) ≤ c
+'GS.psv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.weiss_praeger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.vertex_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.semiprimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.goldschmidtSims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Amalgam.locally_restrictive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Amalgam.faithful_amalgams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.two_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.graph_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.semiprimitive_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.primitive_of_semiprimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Data.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Series.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.section_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Series.row_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.section_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.section_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Series.Chosen.kernel_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.section_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.section_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.section_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.PathLaw.section_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.PathLaw.ray_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.PathLaw.section_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.PathLaw.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.PathLaw.point_mover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.section_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.relative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Amalgam.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Amalgam.right_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Rows.rigidRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Rows.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Rows.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GS.Amalgam.pair_conventions' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,6 @@ cff-version: 1.2.0
 message: "Please cite the accompanying paper if you use this formalisation."
 type: software
 title: "A characterisation of graph-restrictive permutation groups (Lean formalisation)"
-version: "1.0.0"
 authors:
   - family-names: Spiga
     given-names: Pablo
@@ -12,3 +11,4 @@ keywords:
   - semiprimitive groups
   - graph-restrictive groups
   - vertex stabilisers
+  - Goldschmidt-Sims conjecture
